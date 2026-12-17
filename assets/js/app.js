@@ -3,7 +3,6 @@
 (function () {
   const NAV = [
     { href: "index.html", label: "Accueil" },
-    { href: "arbre.html", label: "Arbre généalogique" },
     { href: "histoire.html", label: "Histoire" }
   ];
 
