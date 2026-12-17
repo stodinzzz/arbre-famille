@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arbre généalogique — Famille de BRESSY de GUAST</title>
   <meta name="description" content="Arbre généalogique interactif de la famille de BRESSY de GUAST : déplacez-vous (glisser), zoomez (molette/pinch), cliquez sur une personne pour sa fiche.">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261217r">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217t">
   <link rel="icon" href="assets/img/blason-famille.jpg" type="image/jpeg">
 </head>
 <body>
@@ -14,9 +14,7 @@
   <main class="page">
     <h1>Arbre généalogique</h1>
     <p>
-      Deux vues : <strong>ascendance</strong> (style pedigree — la personne choisie est <strong>en bas</strong>,
-      ses parents au-dessus, grands-parents au-dessus, etc., n° Sosa) et <strong>descendance</strong>
-      (racine en haut, enfants en dessous). <strong>Glissez</strong> pour déplacer, <strong>molette / pinch</strong>
+      Par défaut : <strong>l'arbre complet de haut en bas</strong> — Pierre BRESSY (v. 1385) tout en haut, chaque génération en dessous, la lignée directe en colonne (filet d'or) et les collatéraux à droite. Mode alternatif : <strong>ascendance</strong> d'une personne choisie (ses parents au-dessus, n° Sosa). <strong>Glissez</strong> pour déplacer, <strong>molette / pinch</strong>
       pour zoomer, <strong>cliquez sur une personne</strong> pour sa fiche (avec ses parents et enfants),
       <strong>+/−</strong> sur une carte pour déplier/replier. Les dates sont sur chaque carte.
     </p>
@@ -25,8 +23,8 @@
       <input type="search" id="recherche" placeholder="Rechercher une personne, une date, un nom…" aria-label="Rechercher">
       <label><input type="checkbox" id="ligne-directe"> Lignée directe uniquement</label>
       <select id="mode" aria-label="Type d'arbre">
-        <option value="desc">🌿 Descendance — arbre complet depuis Pierre (haut → bas)</option>
-        <option value="asc">🌳 Ascendance (pedigree, racine en bas)</option>
+        <option value="desc">🌿 Arbre complet — Pierre en haut, descendants vers le bas</option>
+        <option value="asc">🌳 Ascendance d'une personne (pedigree, racine en bas)</option>
       </select>
       <select id="racine" aria-label="Personne racine"></select>
       <span class="vue-toggle">
@@ -54,9 +52,9 @@
   <div id="pied"></div>
   <div id="modal" class="modal-fond"></div>
 
-  <script src="assets/js/data.js?v=20261217r"></script>
-  <script src="assets/js/app.js?v=20261217r"></script>
-  <script src="assets/js/tree-viz.js?v=20261217r"></script>
-  <script src="assets/js/arbre.js?v=20261217r"></script>
+  <script src="assets/js/data.js?v=20261217t"></script>
+  <script src="assets/js/app.js?v=20261217t"></script>
+  <script src="assets/js/tree-viz.js?v=20261217t"></script>
+  <script src="assets/js/arbre.js?v=20261217t"></script>
 </body>
 </html>

@@ -36,23 +36,39 @@ window.TreeViz = (function () {
   function layout() {
     const all = [];
     let maxDepth = 0;
-    /* layout en colonne (les deux modes) : le lien de la lignée directe reste
-       dans la même colonne X (ligne verticale), les autres partent à droite */
-    (function place(node, depth, x) {
-      node._depth = depth;
-      node._x = x;
-      maxDepth = Math.max(maxDepth, depth);
-      all.push(node);
-      const links = visibleLinks(node)
-        .slice()
-        .sort((a, b) => (ligneSet.has(b.id) ? 1 : 0) - (ligneSet.has(a.id) ? 1 : 0));
-      let k = 0;
-      links.forEach((c, i) => {
-        const direct = i === 0 && ligneSet.has(c.id);
-        const cx = direct ? x : x + (++k) * (NODE_W + GAP_X);
-        place(c, depth + 1, cx);
-      });
-    })(PERSONNES_INDEX[rootId], 0, 0);
+    if (mode === 'asc') {
+      /* pedigree symétrique façon modèle : racine en bas, chaque couple de parents
+         centré au-dessus de son enfant, slots tassés (pas de trous) */
+      let nextSlot = 0;
+      (function place(node, depth) {
+        node._depth = depth;
+        maxDepth = Math.max(maxDepth, depth);
+        const links = visibleLinks(node);
+        if (!links.length) node._slot = nextSlot++;
+        else {
+          links.forEach(c => place(c, depth + 1));
+          node._slot = (links[0]._slot + links[links.length - 1]._slot) / 2;
+        }
+        node._x = node._slot * (NODE_W + GAP_X);
+        all.push(node);
+      })(PERSONNES_INDEX[rootId], 0);
+    } else {
+      /* descendance : lignée directe en colonne verticale, collatéraux à droite */
+      (function place(node, depth, x) {
+        node._depth = depth;
+        node._x = x;
+        maxDepth = Math.max(maxDepth, depth);
+        all.push(node);
+        const links = visibleLinks(node)
+          .slice()
+          .sort((a, b) => (ligneSet.has(b.id) ? 1 : 0) - (ligneSet.has(a.id) ? 1 : 0));
+        let k = 0;
+        links.forEach((c, i) => {
+          const direct = i === 0 && ligneSet.has(c.id);
+          place(c, depth + 1, direct ? x : x + (++k) * (NODE_W + GAP_X));
+        });
+      })(PERSONNES_INDEX[rootId], 0, 0);
+    }
     all.forEach(n => { n._maxDepth = maxDepth; });
     return all;
   }
