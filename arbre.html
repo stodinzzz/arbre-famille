@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arbre généalogique — Famille de BRESSY de GUAST</title>
   <meta name="description" content="Arbre généalogique interactif de la famille de BRESSY de GUAST : déplacez-vous (glisser), zoomez (molette/pinch), cliquez sur une personne pour sa fiche.">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261217t">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217v">
   <link rel="icon" href="assets/img/blason-famille.jpg" type="image/jpeg">
 </head>
 <body>
@@ -22,39 +22,17 @@
     <div class="arbre-outils">
       <input type="search" id="recherche" placeholder="Rechercher une personne, une date, un nom…" aria-label="Rechercher">
       <label><input type="checkbox" id="ligne-directe"> Lignée directe uniquement</label>
-      <select id="mode" aria-label="Type d'arbre">
-        <option value="desc">🌿 Arbre complet — Pierre en haut, descendants vers le bas</option>
-        <option value="asc">🌳 Ascendance d'une personne (pedigree, racine en bas)</option>
-      </select>
-      <select id="racine" aria-label="Personne racine"></select>
-      <span class="vue-toggle">
-        <button id="btn-visuel" class="active" type="button">🌳 Arbre</button>
-        <button id="btn-liste" type="button">☰ Liste</button>
-      </span>
-      <span id="zoom-ctrl" class="zoom-ctrl">
-        <button id="zoom-in" type="button" title="Zoom avant">+</button>
-        <button id="zoom-out" type="button" title="Zoom arrière">−</button>
-        <button id="zoom-reset" type="button" title="Recadrer tout">⤢</button>
-        <button id="zoom-expand" type="button" title="Tout déplier">⊞</button>
-        <button id="zoom-collapse" type="button" title="Replier les branches (garder la lignée directe)">⊟</button>
-      </span>
       <span class="compteur" id="compteur"></span>
     </div>
 
-    <div id="tree-wrap">
-      <svg id="tree-svg" role="tree" aria-label="Arbre généalogique déplaçable et zoomable"></svg>
-      <p class="tree-aide">💡 Glissez pour déplacer · Molette/pinch pour zoomer · +/− sur une carte pour déplier/replier · clic sur une carte pour sa fiche</p>
-    </div>
-
-    <div class="arbre" id="arbre" style="display:none"></div>
+    <div class="arbre" id="arbre"></div>
   </main>
 
   <div id="pied"></div>
   <div id="modal" class="modal-fond"></div>
 
-  <script src="assets/js/data.js?v=20261217t"></script>
-  <script src="assets/js/app.js?v=20261217t"></script>
-  <script src="assets/js/tree-viz.js?v=20261217t"></script>
-  <script src="assets/js/arbre.js?v=20261217t"></script>
+  <script src="assets/js/data.js?v=20261217v"></script>
+  <script src="assets/js/app.js?v=20261217v"></script>
+  <script src="assets/js/arbre.js?v=20261217v"></script>
 </body>
 </html>

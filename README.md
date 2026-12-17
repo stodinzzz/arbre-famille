@@ -17,7 +17,7 @@ python3 -m http.server 8765
 
 ```
 index.html            Accueil : blason (SVG), devise, cartes de navigation
-arbre.html            Arbre généalogique cliquable (recherche + filtre lignée directe)
+arbre.html            Arbre généalogique en liste cliquable (recherche + filtre lignée directe + fiches)
 histoire.html         Notice familiale : origines, 1781, armes & devise, fiefs, références
 assets/css/style.css  Style (azur & or)
 assets/js/data.js     Données : 116 personnes structurées (parents, unions, enfants, bios, Sosa)

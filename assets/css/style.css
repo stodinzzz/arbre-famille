@@ -133,38 +133,6 @@ a { color: var(--azur); }
 .personne.ligne-directe { border-left: 4px solid var(--or); }
 .personne.surligne { background: #fff3cd; border-color: var(--or); }
 
-/* ---------- Arbre visuel (SVG pan/zoom) ---------- */
-#tree-wrap {
-  background: var(--carte); border: 1px solid #e5ddc8; border-radius: 10px;
-  box-shadow: var(--ombre); overflow: hidden;
-}
-#tree-svg { width: 100%; height: 68vh; min-height: 420px; display: block; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; background:
-  radial-gradient(circle at 1px 1px, #e7e0cd 1px, transparent 1px); background-size: 22px 22px; }
-#tree-svg:active { cursor: grabbing; }
-#tree-svg .tedge { fill: none; stroke: #c9bd97; stroke-width: 2; }
-#tree-svg .tnode { cursor: pointer; }
-#tree-svg .tnode rect { fill: #fff; stroke: #d8cfb4; stroke-width: 1.5; filter: drop-shadow(0 1px 3px rgba(18,37,68,.12)); }
-#tree-svg .tnode:hover rect { stroke: var(--azur); stroke-width: 2.5; }
-#tree-svg .tnode.direct rect { stroke: var(--or); stroke-width: 3; }
-#tree-svg .tnode.match rect { fill: #fff3cd; stroke: var(--or); }
-#tree-svg .tnode.dim { opacity: .22; }
-#tree-svg .tname { font: 600 14px var(--sans); fill: var(--azur-fonce); }
-#tree-svg .tdates { font: 600 12.5px var(--sans); fill: #8a6d14; }
-#tree-svg .tbadge { cursor: pointer; }
-#tree-svg .tbadge circle { fill: var(--azur); stroke: #fff; stroke-width: 1.5; }
-#tree-svg .tbadge text { font: 700 13px var(--sans); fill: #fff; text-anchor: middle; pointer-events: none; }
-#tree-svg .tbadge:hover circle { fill: var(--or); }
-.tree-aide { margin: 0; padding: 8px 14px; font-size: .8rem; color: var(--gris); border-top: 1px solid #eee5cf; background: #fbf8f0; }
-
-.arbre-outils select, .arbre-outils button {
-  padding: 7px 12px; border: 1px solid #cfc7ae; border-radius: 8px; background: #fff;
-  font-size: .9rem; cursor: pointer; color: var(--texte);
-}
-.arbre-outils button:hover { border-color: var(--azur); color: var(--azur); }
-.vue-toggle { display: inline-flex; gap: 4px; }
-.vue-toggle button.active { background: var(--azur); color: #fff; border-color: var(--azur); }
-.zoom-ctrl { display: inline-flex; gap: 4px; }
-.zoom-ctrl button { font-weight: 700; min-width: 34px; }
 
 /* ---------- Fiche personnage (modale) ---------- */
 .modal-fond {
