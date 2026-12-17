@@ -4,8 +4,8 @@
   let filtre = "";
   let ligneUniquement = false;
   let vue = "visuel"; // "visuel" | "liste"
-  let mode = "asc";
-  let racineId = "herve";
+  let mode = "desc";
+  let racineId = "pierre1385";
 
   const ligneSet = new Set();
   (function () {
@@ -123,7 +123,7 @@
     document.getElementById("btn-visuel").addEventListener("click", () => basculerVue("visuel"));
     document.getElementById("btn-liste").addEventListener("click", () => basculerVue("liste"));
     remplirRacines();
-    window.TreeViz && TreeViz.setMode("asc", "herve");
+    window.TreeViz && TreeViz.setMode("desc", "pierre1385");
     basculerVue("visuel");
     rafraichir();
   });

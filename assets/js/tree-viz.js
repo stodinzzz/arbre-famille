@@ -36,40 +36,23 @@ window.TreeViz = (function () {
   function layout() {
     const all = [];
     let maxDepth = 0;
-    if (mode === 'asc') {
-      /* ascendance : le parent de la lignée directe reste dans la même colonne X
-         (la lignée monte tout droit), le conjoint part à droite */
-      (function place(node, depth, x) {
-        node._depth = depth;
-        node._x = x;
-        maxDepth = Math.max(maxDepth, depth);
-        all.push(node);
-        const links = visibleLinks(node)
-          .slice()
-          .sort((a, b) => (ligneSet.has(b.id) ? 1 : 0) - (ligneSet.has(a.id) ? 1 : 0));
-        let k = 0;
-        links.forEach((c, i) => {
-          const direct = i === 0 && ligneSet.has(c.id);
-          const cx = direct ? x : x + (++k) * (NODE_W + GAP_X);
-          place(c, depth + 1, cx);
-        });
-      })(PERSONNES_INDEX[rootId], 0, 0);
-    } else {
-      /* descendance : tidy classique, parent centré sur ses enfants */
-      let nextSlot = 0;
-      (function place(node, depth) {
-        const ch = visibleLinks(node);
-        node._depth = depth;
-        maxDepth = Math.max(maxDepth, depth);
-        if (!ch.length) node._slot = nextSlot++;
-        else {
-          ch.forEach(c => place(c, depth + 1));
-          node._slot = (ch[0]._slot + ch[ch.length - 1]._slot) / 2;
-        }
-        node._x = node._slot * (NODE_W + GAP_X);
-        all.push(node);
-      })(PERSONNES_INDEX[rootId], 0);
-    }
+    /* layout en colonne (les deux modes) : le lien de la lignée directe reste
+       dans la même colonne X (ligne verticale), les autres partent à droite */
+    (function place(node, depth, x) {
+      node._depth = depth;
+      node._x = x;
+      maxDepth = Math.max(maxDepth, depth);
+      all.push(node);
+      const links = visibleLinks(node)
+        .slice()
+        .sort((a, b) => (ligneSet.has(b.id) ? 1 : 0) - (ligneSet.has(a.id) ? 1 : 0));
+      let k = 0;
+      links.forEach((c, i) => {
+        const direct = i === 0 && ligneSet.has(c.id);
+        const cx = direct ? x : x + (++k) * (NODE_W + GAP_X);
+        place(c, depth + 1, cx);
+      });
+    })(PERSONNES_INDEX[rootId], 0, 0);
     all.forEach(n => { n._maxDepth = maxDepth; });
     return all;
   }
@@ -243,7 +226,6 @@ window.TreeViz = (function () {
   function init() {
     svg = document.getElementById('tree-svg');
     if (!svg) return;
-    if (mode === 'desc') PERSONNES.forEach(p => { if (hasLinks(p) && !ligneSet.has(p.id)) collapsed.add(p.id); });
     svg.innerHTML = `<g id="tree-view"><g id="tree-edges"></g><g id="tree-nodes"></g></g>`;
     gView = svg.querySelector('#tree-view');
     gEdges = svg.querySelector('#tree-edges');
@@ -266,7 +248,7 @@ window.TreeViz = (function () {
 
   return {
     init,
-    setMode(m, id) { mode = m; if (id) rootId = id; firstRender = true; collapsed.clear(); if (mode === 'desc') PERSONNES.forEach(p => { if (hasLinks(p) && !ligneSet.has(p.id)) collapsed.add(p.id); }); render(); },
+    setMode(m, id) { mode = m; if (id) rootId = id; firstRender = true; render(); },
     setRoot(id) { rootId = id; firstRender = true; render(); },
     refresh(opts) { filtre = opts.filtre || ''; ligneOnly = opts.ligneOnly; render(); },
     setVisible(v) { visible = v; if (v) render(); },
