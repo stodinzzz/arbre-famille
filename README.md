@@ -27,25 +27,19 @@ assets/img/blason-famille.jpg  Vrai blason de la famille (image hervedebressy.pa
 assets/img/blason.svg          Blason vectoriel de secours (dessiné d'après la description héraldique)
 ```
 
-## Mise en ligne — GitHub Pages (gratuit)
+## Mise en ligne — GitHub Pages (déjà en place)
 
-Le dossier est un repo git initialisé (commit v1). Étapes :
-
-1. Sur github.com → New repository (ex. `famille-bressy-guast`), **public**, sans README
-2. Depuis ce dossier :
-   ```bash
-   git remote add origin https://github.com/<ton-user>/famille-bressy-guast.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. Sur le repo → Settings → Pages → Source : « Deploy from a branch » → Branch `main`, dossier `/ (root)` → Save
-4. Le site est en ligne sur `https://<ton-user>.github.io/famille-bressy-guast/`
-
-Alternative sans ligne de commande : sur le repo GitHub → Add file → Upload files → glisser tout le contenu du dossier → commit, puis étape 3.
+- Repo : `stodinzzz/arbre-famille` (public), Pages activé (branche `main`, racine `/`)
+- Site live : **https://stodinzzz.github.io/arbre-famille/**
+- Déploiement : **push SSH (clé `~/.ssh/id_ed25519_github` enregistrée sur GitHub), aucun token nécessaire** :
+  ```bash
+  git add -A && git commit -m "…" && git push
+  ```
+  Le site se met à jour automatiquement en ~1 min.
 
 ## Modifier le contenu
 
 - Ajouter/corriger une personne : éditer `assets/js/data.js` (structure documentée en tête du fichier)
 - Texte de l'histoire : `histoire.html`
 - Style : `assets/css/style.css`
-- Puis `git add -A && git commit -m "…" && git push` → le site se met à jour tout seul.
+- Puis `git add -A && git commit -m "…" && git push` (SSH, aucun token) → le site se met à jour tout seul.
