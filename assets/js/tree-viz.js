@@ -23,7 +23,7 @@ window.TreeViz = (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function trunc(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
 
-  /* disposition horizontale : profondeur -> colonne X, feuilles -> lignes Y */
+  /* disposition verticale : profondeur -> ligne Y (haut vers bas), rang -> colonne X */
   function layout() {
     let nextRow = 0;
     const all = [];
@@ -40,8 +40,8 @@ window.TreeViz = (function () {
     return all;
   }
 
-  function px(n) { return n._depth * (NODE_W + GAP_X); }
-  function py(n) { return n._row * (NODE_H + GAP_Y); }
+  function px(n) { return n._row * (NODE_W + GAP_X); }
+  function py(n) { return n._depth * (NODE_H + GAP_Y); }
 
   function applyTransform() {
     gView.setAttribute('transform', `translate(${pan.x},${pan.y}) scale(${zoom})`);
@@ -55,14 +55,14 @@ window.TreeViz = (function () {
     const treeW = maxX * (NODE_W + GAP_X) + NODE_W + 120;
     const treeH = maxR * (NODE_H + GAP_Y) + NODE_H + 120;
 
-    /* arêtes : sortie droite du parent -> entrée gauche de l'enfant, coude au milieu */
+    /* arêtes : bas du parent -> haut de l'enfant, coude au milieu */
     let edges = '';
     nodes.forEach(n => {
       visibleChildren(n).forEach(c => {
-        const x1 = px(n) + NODE_W, y1 = py(n) + NODE_H / 2;
-        const x2 = px(c), y2 = py(c) + NODE_H / 2;
-        const mx = (x1 + x2) / 2;
-        edges += `<path class="tedge" d="M ${x1} ${y1} H ${mx} V ${y2} H ${x2}"/>`;
+        const x1 = px(n) + NODE_W / 2, y1 = py(n) + NODE_H;
+        const x2 = px(c) + NODE_W / 2, y2 = py(c);
+        const my = (y1 + y2) / 2;
+        edges += `<path class="tedge" d="M ${x1} ${y1} V ${my} H ${x2} V ${y2}"/>`;
       });
     });
     gEdges.innerHTML = edges;
@@ -77,7 +77,7 @@ window.TreeViz = (function () {
       const kids = hasChildren(n);
       const isCol = collapsed.has(n.id);
       const badge = kids
-        ? `<g class="tbadge" data-id="${n.id}" transform="translate(${NODE_W - 4},${NODE_H / 2})">
+        ? `<g class="tbadge" data-id="${n.id}" transform="translate(${NODE_W - 4},${NODE_H - 4})">
              <circle r="11"/><text y="4">${isCol ? '+' : '−'}</text>
              <title>${isCol ? 'Déplier' : 'Replier'} les enfants de ${esc(n.nom)}</title>
            </g>` : '';
@@ -90,12 +90,12 @@ window.TreeViz = (function () {
       </g>`;
     }).join('');
 
-    /* vue initiale : racine à gauche, centrée verticalement, zoom lisible */
+    /* vue initiale : racine en haut, centrée horizontalement, zoom lisible */
     const rect = svg.getBoundingClientRect();
     if (rect.width > 50 && firstRender) {
       zoom = 0.8;
-      pan.x = 30;
-      pan.y = rect.height / 2 - (root._row * (NODE_H + GAP_Y) + NODE_H / 2) * zoom;
+      pan.x = rect.width / 2 - (px(root) + NODE_W / 2) * zoom;
+      pan.y = 30;
       firstRender = false;
       applyTransform();
     } else if (rect.width > 50) {

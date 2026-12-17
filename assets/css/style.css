@@ -149,7 +149,7 @@ a { color: var(--azur); }
 #tree-svg .tnode.match rect { fill: #fff3cd; stroke: var(--or); }
 #tree-svg .tnode.dim { opacity: .22; }
 #tree-svg .tname { font: 600 14px var(--sans); fill: var(--azur-fonce); }
-#tree-svg .tdates { font: 12px var(--sans); fill: var(--gris); }
+#tree-svg .tdates { font: 600 12.5px var(--sans); fill: #8a6d14; }
 #tree-svg .tbadge { cursor: pointer; }
 #tree-svg .tbadge circle { fill: var(--azur); stroke: #fff; stroke-width: 1.5; }
 #tree-svg .tbadge text { font: 700 13px var(--sans); fill: #fff; text-anchor: middle; pointer-events: none; }
