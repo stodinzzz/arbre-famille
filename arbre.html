@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arbre généalogique — Famille de BRESSY de GUAST</title>
   <meta name="description" content="Arbre généalogique interactif de la famille de BRESSY de GUAST : déplacez-vous (glisser), zoomez (molette/pinch), cliquez sur une personne pour sa fiche.">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261217d">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217g">
   <link rel="icon" href="assets/img/blason-famille.jpg" type="image/jpeg">
 </head>
 <body>
@@ -14,9 +14,11 @@
   <main class="page">
     <h1>Arbre généalogique</h1>
     <p>
-      <strong>Déplacez l'arbre</strong> en glissant, <strong>zoomez</strong> avec la molette (ou le pinch),
-      et <strong>cliquez sur une personne</strong> pour ouvrir sa fiche. Les personnes au filet d'or sont la
-      lignée directe (« qui suit »).
+      Arbre <strong>horizontal</strong> : la racine est à gauche, chaque génération est une colonne vers la droite.
+      <strong>Glissez</strong> pour déplacer, <strong>molette / pinch</strong> pour zoomer,
+      <strong>cliquez sur une personne</strong> pour sa fiche, et sur le bouton <strong>+/−</strong> d'une carte
+      pour <strong>déplier / replier</strong> ses enfants. Par défaut, seules la lignée directe (filet d'or)
+      et ses frères/sœurs sont ouverts.
     </p>
 
     <div class="arbre-outils">
@@ -33,14 +35,16 @@
       <span id="zoom-ctrl" class="zoom-ctrl">
         <button id="zoom-in" type="button" title="Zoom avant">+</button>
         <button id="zoom-out" type="button" title="Zoom arrière">−</button>
-        <button id="zoom-reset" type="button" title="Recadrer">⤢</button>
+        <button id="zoom-reset" type="button" title="Recadrer tout">⤢</button>
+        <button id="zoom-expand" type="button" title="Tout déplier">⊞</button>
+        <button id="zoom-collapse" type="button" title="Replier les branches (garder la lignée directe)">⊟</button>
       </span>
       <span class="compteur" id="compteur"></span>
     </div>
 
     <div id="tree-wrap">
       <svg id="tree-svg" role="tree" aria-label="Arbre généalogique déplaçable et zoomable"></svg>
-      <p class="tree-aide">💡 Glissez pour déplacer · Molette / pinch pour zoomer · Cliquez sur une carte pour sa fiche</p>
+      <p class="tree-aide">💡 Glissez pour déplacer · Molette/pinch pour zoomer · +/− sur une carte pour déplier/replier · clic sur une carte pour sa fiche</p>
     </div>
 
     <div class="arbre" id="arbre" style="display:none"></div>
@@ -49,9 +53,9 @@
   <div id="pied"></div>
   <div id="modal" class="modal-fond"></div>
 
-  <script src="assets/js/data.js?v=20261217d"></script>
-  <script src="assets/js/app.js?v=20261217d"></script>
-  <script src="assets/js/tree-viz.js?v=20261217d"></script>
-  <script src="assets/js/arbre.js?v=20261217d"></script>
+  <script src="assets/js/data.js?v=20261217g"></script>
+  <script src="assets/js/app.js?v=20261217g"></script>
+  <script src="assets/js/tree-viz.js?v=20261217g"></script>
+  <script src="assets/js/arbre.js?v=20261217g"></script>
 </body>
 </html>

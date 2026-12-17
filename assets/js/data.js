@@ -35,6 +35,21 @@ const PERSONNES = [
   { id: "clermontB", nom: "Clermont BRESSY", dates: "", pere: "pierre1385", generation: 19 },
   { id: "jehan", nom: "Jehan BRESSY", dates: "", pere: "pierre1385", generation: 19 },
 
+  /* ---------- Parents des conjoints (ascendance des épouses), d'après la note et Geneanet ---------- */
+  { id: "jeanGantelme", nom: "Jean de GANTELME", dates: "", note: "x Philippa de REAL, Grand Sénéchal de Provence (1355-1356). Père de Jehannette de GANTELMI (épouse de Jacques I BRESSY).", conjoints: [{ nom: "Philippa de REAL" }] },
+  { id: "eleonoreCourthezon", nom: "Éléonore de COURTHEZON", dates: "", note: "Mère de Jehannette de GANTELMI (épouse de Jacques I BRESSY), x Jean de GANTELME.", conjoints: [{ id: "jeanGantelme", nom: "Jean de GANTELME", dates: "" }] },
+  { id: "georgesMalsang", nom: "Georges de MALSANG", dates: "", note: "Premier mari de Jehannette de GANTELME ; fils Antoine de Malsang cité au testament de 1455." },
+  { id: "pierreBaculard", nom: "Pierre de BACULARD", dates: "", note: "x Antoinette GUERINGUIER. Parents de Jehannette de BACULARD (épouse d'Antoine III BRESSY).", conjoints: [{ nom: "Antoinette GUERINGUIER" }] },
+  { id: "elzearGiry", nom: "Elzéar GIRY", dates: "", note: "x Reyne GUICHARD (contrat de mariage de leur fille Jeanne GIRY passé devant Me Gontard, notaire). Père de Jeanne GIRY (épouse d'Étienne François BRESSY).", conjoints: [{ id: "reyneGuichard", nom: "Reyne GUICHARD", dates: "" }] },
+  { id: "reyneGuichard", nom: "Reyne GUICHARD", dates: "", note: "Mère de Jeanne GIRY (épouse d'Étienne François BRESSY).", conjoints: [{ id: "elzearGiry", nom: "Elzéar GIRY", dates: "" }] },
+  { id: "michelMazot", nom: "Michel MAZOT", dates: "", note: "Maître apothicaire au Thor, x Jeanne DAUPHIN (originaire de Maubec). Père d'Isabelle MAZOT (épouse de Jean BRESSY, 1642-1726). Ascendance par les familles FELLON, VERDELIN, MERLES, SEYTRES.", conjoints: [{ nom: "Jeanne DAUPHIN" }] },
+  { id: "pierreMollard", nom: "Pierre MOLLARD", dates: "", note: "Premier mari de Florence COURBETY ; leur fils Esprit MOLLARD vivant en 1633." },
+  { id: "henriFanton", nom: "Henri FANTON d'ANDON", dates: "", note: "x Eugénie ICARD. Père de Denise FANTON d'ANDON (épouse de Jean de BRESSY de GUAST) et de Gustave FANTON d'ANDON (mort au Maroc le 20 octobre 1925, guerre du Rif).", conjoints: [{ id: "eugenieIcard", nom: "Eugénie ICARD", dates: "" }] },
+  { id: "eugenieIcard", nom: "Eugénie ICARD", dates: "", note: "Mère de Denise FANTON d'ANDON (épouse de Jean de BRESSY de GUAST).", conjoints: [{ id: "henriFanton", nom: "Henri FANTON d'ANDON", dates: "" }] },
+  { id: "josephLocard", nom: "Joseph Alfred LOCARD", dates: "", note: "x Dominique PROU-GAILLARD (origines : Calvados et Pyrénées-Atlantiques). Père de Marthe LOCARD (épouse de Michel de BRESSY de GUAST).", conjoints: [{ nom: "Dominique PROU-GAILLARD" }] },
+  { id: "antoineBlanc", nom: "Antoine BLANC", dates: "", note: "Colonel d'Artillerie en retraite, Conseiller Général et Président du Conseil Général de l'Hérault ; Commandeur de la Légion d'honneur (1850, remise par Louis-Napoléon Bonaparte). x Joséphine FRANCK. Père de Cléonice BLANC (épouse d'Édouard de BRESSY de GUAST).", conjoints: [{ nom: "Joséphine FRANCK" }] },
+  { id: "mauriceFoltzer", nom: "Maurice Joseph FOLTZER", dates: "", note: "x Simone Françoise Renée GASTEL. Grands-parents maternels de Raphaëlle de BRESSY de GUAST (arbre Geneanet debressy) ; parents d'Isabelle-Marie FOLTZER (épouse d'Hervé).", conjoints: [{ nom: "Simone Françoise Renée GASTEL" }] },
+
   /* ---------- Génération 18 ---------- */
   {
     id: "jacques1", nom: "Jacques I BRESSY (BRICII)", dates: "/1405 – 1455",
@@ -48,7 +63,7 @@ const PERSONNES = [
     bio: "Notaire à Pernes-les-Fontaines, connu par son testament du 30 mai 1455 (transcription figurant dans les preuves de noblesse de 1780). Marié au moins deux fois : avec Guillaumette THOMASSI, puis en 1419 avec Jehannette de GANTELME (fille de Jean de GANTELME x Éléonore de COURTHEZON ; Jean de GANTELME semblant fils de Jean de GANTELME x Philippa de REAL, Grand Sénéchal de Provence en 1355-1356). Le testament rappelle un premier mariage de Jehannette avec Georges de Malsang."
   },
   { id: "guillaumette", nom: "Guillaumette THOMASSI", dates: "", generation: 18, conjoints: [{ id: "jacques1", nom: "Jacques I BRESSY", dates: "/1405 – 1455", mariage: "1ᵉʳ mariage" }] },
-  { id: "jehannetteGantelmi", nom: "Jehannette de GANTELMI", dates: "v. 1400 – v. 1450", generation: 18, conjoints: [{ id: "jacques1", nom: "Jacques I BRESSY", dates: "/1405 – 1455", mariage: "x 1419" }], enfants: ["antoine1", "jacques1424", "catherine1425"] },
+  { id: "jehannetteGantelmi", nom: "Jehannette de GANTELMI", dates: "v. 1400 – v. 1450", pere: "jeanGantelme", mere: "eleonoreCourthezon", generation: 18, conjoints: [{ id: "jacques1", nom: "Jacques I BRESSY", dates: "/1405 – 1455", mariage: "x 1419" }], enfants: ["antoine1", "jacques1424", "catherine1425"] },
   { id: "jacques1424", nom: "Jacques BRESSY", dates: "né en 1424 (?)", note: "Évêque de Carpentras (?), non cité au testament de son père.", pere: "jacques1", mere: "jehannetteGantelmi", generation: 18 },
   { id: "catherine1425", nom: "Catherine BRESSY", dates: "v. 1425", conjoints: [{ nom: "Barthélémy RAPHY (ou RUPHY), de Carpentras" }], pere: "jacques1", generation: 18 },
 
@@ -108,7 +123,7 @@ const PERSONNES = [
     enfants: ["jacques1582", "pierre1583", "barthelemy1585", "sauveurLaurent", "isabeau1587"],
     bio: "Né et mort à Pernes-les-Fontaines. Épouse en premières noces Jeanne de BACULARD, fille de Pierre et Antoinette GUERINGUIER (parenté évidente avec Catherine BACULARD, la mère d'Antoine). Après la mort de Jeanne en 1586, il se remarie sans doute en 1587 avec Orinette BERNIER."
   },
-  { id: "jehannetteBaculard", nom: "Jehannette de BACULARD", dates: "1542/1558 – 1586", generation: 14, conjoints: [{ id: "antoine3", nom: "Antoine III BRESSY", dates: "1553 – 1587/", mariage: "x 1574" }] },
+  { id: "jehannetteBaculard", nom: "Jehannette de BACULARD", dates: "1542/1558 – 1586", pere: "pierreBaculard", generation: 14, conjoints: [{ id: "antoine3", nom: "Antoine III BRESSY", dates: "1553 – 1587/", mariage: "x 1574" }] },
   { id: "orinette", nom: "Orinette BERNIER", dates: "", generation: 14, conjoints: [{ id: "antoine3", nom: "Antoine III BRESSY", dates: "1553 – 1587/", mariage: "x v. 1587" }] },
   { id: "jacques1582", nom: "Jacques BRESSY", dates: "1582", pere: "antoine3", generation: 14 },
   { id: "pierre1583", nom: "Pierre BRESSY", dates: "1583", note: "Officier, capitaine.", pere: "antoine3", generation: 14 },
@@ -136,7 +151,7 @@ const PERSONNES = [
     enfants: ["louiseMarie", "marieJeanne", "anne1638", "jeanne1640", "jean1642", "anne1645", "josephLouis1647", "etienne1652", "anne1654"],
     bio: "Notaire hérité de la charge paternelle, consul du Thor à plusieurs reprises (1660, 1667, 1669). Contrat de mariage avec Jeanne GIRY (fille d'Elzéar GIRY et Reyne GUICHARD) passé devant Me Gontard, notaire. Testament rédigé le 12 décembre 1674 devant Me François FLASSANY. Le Livre de Raison indique qu'il laissa d'importantes dettes ; il fallut aux générations suivantes de longues années pour les racheter."
   },
-  { id: "jeanneGiry", nom: "Jeanne GIRY", dates: "1609/1617 – 1694", generation: 12, conjoints: [{ id: "etienneFrancois", nom: "Etienne François BRESSY", dates: "1616 – 1692", mariage: "x 1633" }] },
+  { id: "jeanneGiry", nom: "Jeanne GIRY", dates: "1609/1617 – 1694", pere: "elzearGiry", mere: "reyneGuichard", generation: 12, conjoints: [{ id: "etienneFrancois", nom: "Etienne François BRESSY", dates: "1616 – 1692", mariage: "x 1633" }] },
   { id: "louiseMarie", nom: "Louise Marie BRESSY", dates: "1634 – 1692/", conjoints: [{ nom: "Jean GIRY", mariage: "x-1" }, { nom: "Antoine GONTARD", mariage: "x-2" }], pere: "etienneFrancois", generation: 12 },
   { id: "marieJeanne", nom: "Marie Jeanne BRESSY", dates: "1636 – 1675/", conjoints: [{ nom: "François GALLET" }], pere: "etienneFrancois", generation: 12 },
   { id: "anne1638", nom: "Anne BRESSY", dates: "1638 – 1675/", conjoints: [{ nom: "Mathieu MALATRA" }], pere: "etienneFrancois", generation: 12 },
@@ -154,7 +169,7 @@ const PERSONNES = [
     enfants: ["elisabethJeanne1670", "anne1672", "thomas1673", "marguerite1673", "catherine1674", "rosine1676", "josephEtienne1678", "marieIsabeau1680", "madeleine1682", "augustin1684", "josephAlexis", "therese1689", "jeanFrancois1692"],
     bio: "Notaire au Thor, consul en 1684 dans la lignée de son père et de son grand-père. Le Livre de Raison indique qu'il consacra une grande énergie à rembourser les dettes de son père et à acquérir terres, granges et jardins dans les domaines du Thor et de Velleron. Isabelle MAZOT est fille de Michel, maître apothicaire au Thor, et de Jeanne DAUPHIN (originaire de Maubec) ; son ascendance passe par les familles FELLON, VERDELIN, MERLES, SEYTRES... Testament rédigé le 19 janvier 1715."
   },
-  { id: "isabelleMazot", nom: "Isabelle MAZOT", dates: "1647/1652 – 1728", generation: 11, conjoints: [{ id: "jean1642", nom: "Jean BRESSY", dates: "1642 – 1726", mariage: "x 1668" }] },
+  { id: "isabelleMazot", nom: "Isabelle MAZOT", dates: "1647/1652 – 1728", pere: "michelMazot", generation: 11, conjoints: [{ id: "jean1642", nom: "Jean BRESSY", dates: "1642 – 1726", mariage: "x 1668" }] },
   { id: "elisabethJeanne1670", nom: "Elisabeth Jeanne BRESSY", dates: "1670 – 1744", conjoints: [{ nom: "Jean Pierre CONSTANT, marchand apothicaire" }], pere: "jean1642", generation: 11 },
   { id: "anne1672", nom: "Anne BRESSY", dates: "1672 – 1715/", conjoints: [{ nom: "Charles Joseph RICARD, bourgeois" }], pere: "jean1642", generation: 11 },
   { id: "thomas1673", nom: "Thomas BRESSY", dates: "1673 – 1706/", conjoints: [{ nom: "Anne COQUIBUS", mariage: "x 1702" }], pere: "jean1642", generation: 11 },
@@ -236,7 +251,7 @@ const PERSONNES = [
     enfants: ["joseph1860", "marieJosephine1861", "michel", "joseph1866", "louis1868", "vincent1870", "marguerite1875", "jeanFrancois1879"],
     bio: "Né à L'Isle-sur-la-Sorgue alors que son père en était le maire. Carrière judiciaire : Procureur Impérial puis Président de la cour d'Appel de Nîmes. En 1864, par jugement de la Cour d'Appel de Nîmes où il siège, les actes d'état-civil de ses parents, frères et sœurs et enfants sont corrigés pour faire apparaître le patronyme BRESSY de GUAST. Très dévôt, président de l'Adoration Nocturne, son épouse présidente des Mères Chrétiennes ; deux de leurs enfants entreront en religion. candidat malheureux à la députation, il subit ensuite le phylloxéra (Le Thor, capitale du chasselas) et la fin de la culture de la garance. Le patrimoine familial, dont la Bressy (maison familiale à la frontière du Thor et de Velleron), est liquidé dans les années 1885-1890. Ses fils Louis (1886, 18 ans), Joseph (1887, 21 ans) et Vincent (1893, 23 ans) meurent à la fleur de l'âge. Dernier BRESSY enterré au caveau familial de Velleron. Son épouse Cléonice BLANC — fille d'Antoine BLANC (Commandeur de la Légion d'honneur, président du Conseil Général de l'Hérault) et de Joséphine FRANCK (colonel d'artillerie, conseiller général) — meurt le 12 mars 1906 à Bouillargues."
   },
-  { id: "cleonice", nom: "Cléonice BLANC", dates: "1836 – 1906", deces: "12 mars 1906 à Bouillargues", generation: 6, conjoints: [{ id: "edouard", nom: "Edouard de BRESSY de GUAST", dates: "1826 – 1902", mariage: "x 1860" }] },
+  { id: "cleonice", nom: "Cléonice BLANC", dates: "1836 – 1906", deces: "12 mars 1906 à Bouillargues", pere: "antoineBlanc", generation: 6, conjoints: [{ id: "edouard", nom: "Edouard de BRESSY de GUAST", dates: "1826 – 1902", mariage: "x 1860" }] },
   { id: "joseph1860", nom: "Joseph Marie Edouard Charles Antoine Louis Augustin de BRESSY de GUAST", dates: "1860 – 1860", pere: "edouard", generation: 6 },
   { id: "marieJosephine1861", nom: "Marie Joséphine Thérèse de BRESSY de GUAST", dates: "1861 – 1944", conjoints: [{ nom: "Louis HUC", note: "s.p." }], pere: "edouard", generation: 6 },
   { id: "joseph1866", nom: "Joseph de BRESSY de GUAST", dates: "1866 – 1887", note: "Mort à 21 ans.", pere: "edouard", generation: 6 },
@@ -254,47 +269,51 @@ const PERSONNES = [
     enfants: ["vincent1897", "jean1900"],
     bio: "3ᵉ d'une famille de huit enfants, seul de la fratrie à avoir eu une descendance (ses frères Joseph, Louis et Vincent meurent à 18, 21 et 23 ans ; sa sœur Marguerite-Marie se fait religieuse ; son frère Jean François est prêtre ; seule sa sœur Thérèse épouse Louis HUC, sans postérité). Préparant Centrale, les mauvaises affaires paternelles l'empêchent de finir ses études : il entre au PLM (Paris-Lyon-Marseille) et terminera chef de gare à Antibes. Profondément croyant, il est très marqué par la mort de son fils aîné Vincent sur le front de Champagne le 19 mai 1918 et rédigera un opuscule à sa mémoire. Marthe LOCARD est fille de Joseph Alfred LOCARD et Dominique PROU-GAILLARD (origines : Calvados et Pyrénées-Atlantiques). Marthe décède à Cassis en 1950."
   },
-  { id: "marthe", nom: "Marthe LOCARD", dates: "1871 – 1950", deces: "1950 à Cassis", generation: 5, conjoints: [{ id: "michel", nom: "Michel de BRESSY de GUAST", dates: "1864 – 1943", mariage: "x 1897" }] },
+  { id: "marthe", nom: "Marthe LOCARD", dates: "1871 – 1950", deces: "1950 à Cassis", pere: "josephLocard", generation: 5, conjoints: [{ id: "michel", nom: "Michel de BRESSY de GUAST", dates: "1864 – 1943", mariage: "x 1897" }] },
   { id: "vincent1897", nom: "Vincent Louis de BRESSY de GUAST", dates: "1897 – 1918", note: "Aspirant au 76ᵉ Régiment d'Infanterie — Mort pour la France le 19 mai 1918 sur le front de Champagne. Son testament se conclut par : « Mon frère, venge-moi ! »", pere: "michel", generation: 5, ligneDirecte: false },
 
   /* ---------- Génération 4 ---------- */
   {
     id: "jean1900", nom: "Jean de BRESSY de GUAST", dates: "1900 – 1987",
-    naissance: "30 décembre 1900 (déclaré à l'état-civil le 1ᵉʳ janvier 1901)", deces: "17 mai 1987 à Marseille, à 86 ans",
+    naissance: "30 décembre 1900 à Marseille (déclaré à l'état-civil le 1ᵉʳ janvier 1901)", deces: "17 mai 1987 à Marseille, à 86 ans",
     lieu: "Cassis (propriété du Bestouan)",
     sosa: "8", generation: 4, ligneDirecte: true, pere: "michel",
     conjoints: [{ id: "denise", nom: "Denise FANTON d'ANDON", dates: "1903 – 1991", mariage: "x 11 mars 1924 à Cassis" }],
     enfants: ["mireille", "bernard", "jeanClaude", "alain"],
     bio: "La mort de son frère aîné Vincent en 1918 le marque à vie : il ment sur son âge pour s'engager à 17 ans en 1918. Officier au 24ᵉ Bataillon de Chasseurs Alpins, il participe à la guerre du Rif au Maroc en 1924-1925 aux côtés de son beau-frère Gustave FANTON d'ANDON (mort le 20 octobre 1925). Il séjourne à Belfort puis dans les Alpes-Maritimes (Villefranche) où il participe à la construction de la partie alpine de la Ligne Maginot. Surpris par l'offensive allemande du 10 mai 1940 en permission à Nice, son unité est démobilisée au château de Pompadour en juillet 1940. Officier dans l'armée d'armistice à Belley, il participe aux tentatives de soustraire des matériels à la commission d'armistice germano-italienne. En août 1944, il rejoint l'armée du Général de Lattre de Tassigny aux portes de Marseille comme officier de liaison logistique auprès des troupes américaines (décoré de la Bronze Star). Rayé des cadres par décision du Général de Gaulle, il est administrateur civil (en uniforme) dans la zone française de Berlin occupée, et vivra le blocus de Berlin avec sa famille. Retraité comme lieutenant-colonel en 1948 (à 47 ans), il se retire au Bestouan à Cassis. Denise FANTON d'ANDON, fille d'Henri FANTON d'ANDON et d'Eugénie ICARD, était écrivain sous le nom de plume de Denyse MAI ; elle meurt le 1ᵉʳ décembre 1991."
   },
-  { id: "denise", nom: "Denise FANTON d'ANDON (Denyse MAI)", dates: "1903 – 1991", deces: "1ᵉʳ décembre 1991", generation: 4, conjoints: [{ id: "jean1900", nom: "Jean de BRESSY de GUAST", dates: "1900 – 1987", mariage: "x 1924" }], note: "Écrivain sous le nom de plume de Denyse MAI, auteur de romans « à l'eau de rose ». Fille d'Henri FANTON d'ANDON et d'Eugénie ICARD." },
+  { id: "denise", nom: "Denise Marcelle Simone, dite « Denyse Mai », FANTON d'ANDON", dates: "1903 – 1991", deces: "1ᵉʳ décembre 1991", pere: "henriFanton", mere: "eugenieIcard", generation: 4, conjoints: [{ id: "jean1900", nom: "Jean de BRESSY de GUAST", dates: "1900 – 1987", mariage: "x 1924" }], note: "Écrivain sous le nom de plume de Denyse MAI, auteur de romans « à l'eau de rose ». Fille d'Henri FANTON d'ANDON et d'Eugénie ICARD." },
   { id: "mireille", nom: "Mireille de BRESSY de GUAST", dates: "", conjoints: [{ nom: "Jacques GIRARD" }], pere: "jean1900", generation: 4 },
   { id: "bernard", nom: "Bernard de BRESSY de GUAST", dates: "", conjoints: [{ nom: "Jeanne Marie COT-BRAME" }], pere: "jean1900", generation: 4 },
   { id: "jeanClaude", nom: "Jean-Claude de BRESSY de GUAST", dates: "", conjoints: [{ nom: "Francine TABOURIN" }], pere: "jean1900", generation: 4 },
 
   /* ---------- Génération 3 ---------- */
   {
-    id: "alain", nom: "Alain de BRESSY de GUAST", dates: "1937 – 2005",
+    id: "alain", nom: "Alain Louis Bernard de BRESSY de GUAST", dates: "1937 – 2005",
     sosa: "4", generation: 3, ligneDirecte: true, pere: "jean1900",
     conjoints: [{ id: "marieClaireNanta", nom: "Marie-Claire NANTA", dates: "1938 –", mariage: "x 1963" }],
-    enfants: ["xavier", "yves", "herve"]
+    enfants: ["gael", "xavier", "yves", "herve", "alix", "juliette", "caroline"]
   },
-  { id: "marieClaireNanta", nom: "Marie-Claire NANTA", dates: "1938 –", generation: 3, conjoints: [{ id: "alain", nom: "Alain de BRESSY de GUAST", dates: "1937 – 2005", mariage: "x 1963" }] },
+  { id: "marieClaireNanta", nom: "Marie-Claire Geneviève NANTA", dates: "1938 – 2022", deces: "7 février 2022 à Valbonne (83 ans)", generation: 3, conjoints: [{ id: "alain", nom: "Alain Louis Bernard de BRESSY de GUAST", dates: "1937 – 2005", mariage: "x 1963" }] },
+  { id: "gael", nom: "Gaël de BRESSY de GUAST", dates: "", pere: "alain", generation: 3, note: "Cité dans l'arbre Geneanet wikifrat (enfants d'Alain : Gaël, Xavier, Yves, Hervé, Alix, Juliette, Caroline)." },
   { id: "xavier", nom: "Xavier de BRESSY de GUAST", dates: "", conjoints: [{ nom: "Nathalie CHABLE" }], pere: "alain", generation: 3 },
-  { id: "yves", nom: "Yves de BRESSY de GUAST", dates: "", conjoints: [{ nom: "Brigitte MARTIN" }], pere: "alain", generation: 3 },
+  { id: "yves", nom: "Yves Jean François de BRESSY de GUAST", dates: "", conjoints: [{ nom: "Brigitte MARTIN" }], pere: "alain", generation: 3 },
+  { id: "alix", nom: "Alix de BRESSY de GUAST", dates: "", pere: "alain", generation: 3 },
+  { id: "juliette", nom: "Juliette de BRESSY de GUAST", dates: "", pere: "alain", generation: 3 },
+  { id: "caroline", nom: "Caroline de BRESSY de GUAST", dates: "", pere: "alain", generation: 3 },
 
   /* ---------- Génération 2 ---------- */
   {
-    id: "herve", nom: "Hervé de BRESSY de GUAST", dates: "1969 –",
+    id: "herve", nom: "Hervé Claude Marie de BRESSY de GUAST", dates: "1969 –",
     sosa: "2", generation: 2, ligneDirecte: true, pere: "alain",
     conjoints: [{ id: "isabelleFoltzer", nom: "Isabelle-Marie FOLTZER", dates: "1967 –", mariage: "x 1996" }],
     enfants: ["sophie1997", "emmanuelle2002", "raphaelle2005"],
     note: "A amendé et complété la notice familiale « Filiation BRESSY » (Maurice de BRESSY de GUAST, 1832-1872)."
   },
-  { id: "isabelleFoltzer", nom: "Isabelle-Marie FOLTZER", dates: "1967 –", generation: 2, conjoints: [{ id: "herve", nom: "Hervé de BRESSY de GUAST", dates: "1969 –", mariage: "x 1996" }] },
+  { id: "isabelleFoltzer", nom: "Isabelle-Marie FOLTZER", dates: "1967 –", pere: "mauriceFoltzer", generation: 2, conjoints: [{ id: "herve", nom: "Hervé Claude Marie de BRESSY de GUAST", dates: "1969 –", mariage: "x 1996" }] },
   { id: "sophie1997", nom: "Sophie de BRESSY de GUAST", dates: "1997 –", pere: "herve", generation: 2 },
   { id: "emmanuelle2002", nom: "Emmanuelle de BRESSY de GUAST", dates: "2002 –", pere: "herve", generation: 2 },
-  { id: "raphaelle2005", nom: "Raphaëlle de BRESSY de GUAST", dates: "2005 –", pere: "herve", generation: 2 }
+  { id: "raphaelle2005", nom: "Raphaëlle Stéphanie Laure Marie de BRESSY de GUAST", dates: "2005 –", pere: "herve", generation: 2 }
 ];
 
 /* ---------- Branche alliée : la famille de GUAST (branche souche) ---------- */

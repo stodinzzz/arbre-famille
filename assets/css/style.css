@@ -138,7 +138,7 @@ a { color: var(--azur); }
   background: var(--carte); border: 1px solid #e5ddc8; border-radius: 10px;
   box-shadow: var(--ombre); overflow: hidden;
 }
-#tree-svg { width: 100%; height: 68vh; min-height: 420px; display: block; cursor: grab; touch-action: none; background:
+#tree-svg { width: 100%; height: 68vh; min-height: 420px; display: block; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; background:
   radial-gradient(circle at 1px 1px, #e7e0cd 1px, transparent 1px); background-size: 22px 22px; }
 #tree-svg:active { cursor: grabbing; }
 #tree-svg .tedge { fill: none; stroke: #c9bd97; stroke-width: 2; }
@@ -150,6 +150,10 @@ a { color: var(--azur); }
 #tree-svg .tnode.dim { opacity: .22; }
 #tree-svg .tname { font: 600 14px var(--sans); fill: var(--azur-fonce); }
 #tree-svg .tdates { font: 12px var(--sans); fill: var(--gris); }
+#tree-svg .tbadge { cursor: pointer; }
+#tree-svg .tbadge circle { fill: var(--azur); stroke: #fff; stroke-width: 1.5; }
+#tree-svg .tbadge text { font: 700 13px var(--sans); fill: #fff; text-anchor: middle; pointer-events: none; }
+#tree-svg .tbadge:hover circle { fill: var(--or); }
 .tree-aide { margin: 0; padding: 8px 14px; font-size: .8rem; color: var(--gris); border-top: 1px solid #eee5cf; background: #fbf8f0; }
 
 .arbre-outils select, .arbre-outils button {
