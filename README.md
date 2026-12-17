@@ -21,11 +21,29 @@ assets/css/style.css  Style (azur & or)
 assets/js/data.js     Données : 116 personnes structurées (parents, unions, enfants, bios, Sosa)
 assets/js/app.js      Navbar + modale « fiche personnage »
 assets/js/arbre.js    Rendu de l'arbre
-assets/img/blason.svg Blason dessiné d'après la description héraldique de la note
+assets/img/blason-famille.jpg  Vrai blason de la famille (image hervedebressy.pagesperso-orange.fr, via Internet Archive)
+assets/img/blason.svg          Blason vectoriel de secours (dessiné d'après la description héraldique)
 ```
 
-## Pour héberger en ligne (gratuit)
+## Mise en ligne — GitHub Pages (gratuit)
 
-- GitHub Pages : pousser le dossier dans un repo, Settings → Pages → Deploy from branch
-- Netlify Drop : glisser-déposer le dossier sur app.netlify.com/drop
-- Cloudflare Pages : idem, gratuit
+Le dossier est un repo git initialisé (commit v1). Étapes :
+
+1. Sur github.com → New repository (ex. `famille-bressy-guast`), **public**, sans README
+2. Depuis ce dossier :
+   ```bash
+   git remote add origin https://github.com/<ton-user>/famille-bressy-guast.git
+   git branch -M main
+   git push -u origin main
+   ```
+3. Sur le repo → Settings → Pages → Source : « Deploy from a branch » → Branch `main`, dossier `/ (root)` → Save
+4. Le site est en ligne sur `https://<ton-user>.github.io/famille-bressy-guast/`
+
+Alternative sans ligne de commande : sur le repo GitHub → Add file → Upload files → glisser tout le contenu du dossier → commit, puis étape 3.
+
+## Modifier le contenu
+
+- Ajouter/corriger une personne : éditer `assets/js/data.js` (structure documentée en tête du fichier)
+- Texte de l'histoire : `histoire.html`
+- Style : `assets/css/style.css`
+- Puis `git add -A && git commit -m "…" && git push` → le site se met à jour tout seul.

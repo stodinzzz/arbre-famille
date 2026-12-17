@@ -66,7 +66,8 @@ a { color: var(--azur); }
     linear-gradient(180deg, #fff, var(--fond));
   border-bottom: 1px solid #e5ddc8;
 }
-.hero .blason { width: 240px; max-width: 60vw; height: auto; filter: drop-shadow(0 6px 16px rgba(18,37,68,.25)); }
+.hero .blason { width: 240px; max-width: 60vw; height: auto; border-radius: 10px; filter: drop-shadow(0 6px 16px rgba(18,37,68,.25)); }
+.histoire .armes .blason-petit { border-radius: 8px; }
 .hero h1 { font-size: 2.4rem; margin: 18px 0 4px; color: var(--azur-fonce); letter-spacing: .02em; }
 .hero .devise {
   font-family: var(--serif); font-style: italic; font-size: 1.35rem;
