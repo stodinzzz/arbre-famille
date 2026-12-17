@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Famille de BRESSY de GUAST — Accueil</title>
+  <meta name="description" content="Site de la famille de BRESSY de GUAST : devise, armes, arbre généalogique et histoire familiale.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/blason.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <header class="hero">
+    <img class="blason" src="assets/img/blason.svg" alt="Armes de la famille de BRESSY de GUAST">
+    <h1>Famille de BRESSY de GUAST</h1>
+    <p class="devise">« Frangimur nec flectimur undis »</p>
+    <p class="devise-trad">— Nous sommes brisés par les flots, mais non fléchis —</p>
+    <p class="origine">Originaire de Pernes-les-Fontaines, Comtat Venaissin — remontant au XIᵉ siècle</p>
+  </header>
+
+  <main class="page">
+    <p style="font-size:1.05rem; max-width:760px;">
+      Bienvenue sur le site de la famille. Vous trouverez ici notre <strong>histoire</strong>
+      (notice de Maurice de BRESSY de GUAST, 1832-1872, amendée par Hervé de BRESSY),
+      nos <strong>armes</strong> et notre <strong>devise</strong>, ainsi que l'
+      <strong>arbre généalogique</strong> de la famille — cliquez sur chaque personne pour ouvrir sa fiche.
+    </p>
+
+    <div class="cartes">
+      <a class="carte" href="arbre.html">
+        <h3>Arbre généalogique <span class="fleche">→</span></h3>
+        <p>Parcourez la filiation de Pierre BRESSY (v. 1385) à aujourd'hui, génération par génération.
+        Cliquez sur une personne pour voir sa fiche : parents, unions, enfants, biographie.</p>
+      </a>
+      <a class="carte" href="histoire.html">
+        <h3>Histoire de la famille <span class="fleche">→</span></h3>
+        <p>Les BRESSY, les GUAST, la donation de 1781 par lettres patentes de Pie VI,
+        les armes, les fiefs et les grandes alliances.</p>
+      </a>
+      <a class="carte" href="histoire.html#armes">
+        <h3>Armes &amp; devise <span class="fleche">→</span></h3>
+        <p>L'écu parti BRESSY / GUAST, timbré de la couronne de marquis, et la devise familiale
+        « Frangimur nec flectimur undis ».</p>
+      </a>
+    </div>
+
+    <div class="stats" id="stats"></div>
+  </main>
+
+  <div id="pied"></div>
+  <div id="modal" class="modal-fond"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const n = PERSONNES.length;
+      const gen = new Set(PERSONNES.map(p => p.generation).filter(Boolean)).size;
+      const sosaMax = Math.max(...PERSONNES.filter(p => p.sosa).map(p => parseInt(p.sosa.replace(/\s/g, ""))));
+      document.getElementById("stats").innerHTML = `
+        <div class="stat"><div class="nb">${n}</div><div class="lbl">Personnes</div></div>
+        <div class="stat"><div class="nb">${gen}</div><div class="lbl">Générations</div></div>
+        <div class="stat"><div class="nb">XIᵉ s.</div><div class="lbl">Premières traces</div></div>
+        <div class="stat"><div class="nb">1781</div><div class="lbl">Lettres patentes</div></div>`;
+    });
+  </script>
+</body>
+</html>

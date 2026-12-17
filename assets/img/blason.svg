@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="Blason de la famille de BRESSY de GUAST">
+  <defs>
+    <linearGradient id="or" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6c65c"/><stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+    <linearGradient id="azur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c4f8f"/><stop offset="1" stop-color="#1d3a6e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Couronne de marquis -->
+  <g transform="translate(160,14)">
+    <path d="M-52,26 L-52,6 L-38,18 L-26,-6 L-13,14 L0,-10 L13,14 L26,-6 L38,18 L52,6 L52,26 Z"
+          fill="url(#or)" stroke="#8a6d14" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="-52" cy="2" r="4" fill="#c9a227" stroke="#8a6d14"/>
+    <circle cx="-26" cy="-10" r="4" fill="#c9a227" stroke="#8a6d14"/>
+    <circle cx="0" cy="-14" r="4.5" fill="#c9a227" stroke="#8a6d14"/>
+    <circle cx="26" cy="-10" r="4" fill="#c9a227" stroke="#8a6d14"/>
+    <circle cx="52" cy="2" r="4" fill="#c9a227" stroke="#8a6d14"/>
+    <rect x="-52" y="26" width="104" height="8" rx="3" fill="url(#or)" stroke="#8a6d14" stroke-width="2"/>
+  </g>
+
+  <!-- Écu parti -->
+  <g transform="translate(0,8)">
+    <path id="ecu" d="M70,72 H250 V170 C250,232 214,268 160,292 C106,268 70,232 70,170 Z"
+          fill="url(#or)" stroke="#5b4a12" stroke-width="3"/>
+    <!-- parti senestre d'azur -->
+    <path d="M160,72 H250 V170 C250,232 214,268 160,292 Z" fill="url(#azur)"/>
+    <path d="M70,72 H250 V170 C250,232 214,268 160,292 C106,268 70,232 70,170 Z"
+          fill="none" stroke="#5b4a12" stroke-width="3"/>
+    <!-- ligne de parti -->
+    <line x1="160" y1="72" x2="160" y2="292" stroke="#5b4a12" stroke-width="2"/>
+
+    <!-- 1er quartier (BRESSY) : aigle de sable au chef -->
+    <g fill="#111" transform="translate(115,108) scale(0.9)">
+      <path d="M0,-16 C-6,-10 -16,-10 -24,-16 C-18,-4 -10,-2 -6,2 C-14,4 -20,10 -22,18 C-12,14 -6,12 0,12 C6,12 12,14 22,18 C20,10 14,4 6,2 C10,-2 18,-4 24,-16 C16,-10 6,-10 0,-16 Z"/>
+      <circle cx="0" cy="-18" r="4"/>
+      <path d="M-3,-20 L0,-26 L3,-20 Z"/>
+    </g>
+    <!-- dragon de sable à la champagne -->
+    <g fill="#111" transform="translate(138,168) scale(0.75)">
+      <path d="M-18,6 C-10,-8 4,-12 16,-6 L22,-12 L20,-2 C24,2 22,8 14,10 C4,13 -8,14 -18,6 Z"/>
+      <path d="M-18,6 L-28,2 L-20,12 Z"/>
+      <circle cx="12" cy="-4" r="2.4" fill="#e6c65c"/>
+    </g>
+    <!-- fasce d'azur avec trois molettes d'éperon d'or (1er quartier) -->
+    <path d="M70,138 H160 V156 H70 Z" fill="url(#azur)" stroke="#0f2350" stroke-width="1.5"/>
+    <g fill="url(#or)" stroke="#8a6d14" stroke-width="1">
+      <g transform="translate(88,147)"><circle r="6"/><path d="M0,-9 L2,-3 L8,-5 L4,0 L8,5 L2,3 L0,9 L-2,3 L-8,5 L-4,0 L-8,-5 L-2,-3 Z" fill="#e6c65c"/></g>
+      <g transform="translate(115,147)"><circle r="6"/><path d="M0,-9 L2,-3 L8,-5 L4,0 L8,5 L2,3 L0,9 L-2,3 L-8,5 L-4,0 L-8,-5 L-2,-3 Z" fill="#e6c65c"/></g>
+      <g transform="translate(142,147)"><circle r="6"/><path d="M0,-9 L2,-3 L8,-5 L4,0 L8,5 L2,3 L0,9 L-2,3 L-8,5 L-4,0 L-8,-5 L-2,-3 Z" fill="#e6c65c"/></g>
+    </g>
+
+    <!-- 2e quartier (GUAST) : cinq besants d'or 2-2-1 -->
+    <g fill="url(#or)" stroke="#8a6d14" stroke-width="1.5">
+      <circle cx="185" cy="105" r="11"/><circle cx="225" cy="105" r="11"/>
+      <circle cx="185" cy="145" r="11"/><circle cx="225" cy="145" r="11"/>
+      <circle cx="205" cy="185" r="11"/>
+    </g>
+  </g>
+
+  <!-- Supports : deux levrettes au naturel colletées d'or -->
+  <g fill="#cfc8bb" stroke="#7d7668" stroke-width="2" stroke-linejoin="round">
+    <!-- levrette senestre -->
+    <g transform="translate(58,250)">
+      <path d="M0,40 C-6,18 -2,2 8,-6 C6,-14 10,-22 18,-24 L22,-32 L26,-24 C34,-22 38,-14 36,-6 C46,2 48,20 42,40 Z"/>
+      <path d="M8,-6 C2,-16 -4,-20 -12,-20 C-6,-12 -2,-6 2,0 Z"/>
+      <circle cx="22" cy="-30" r="3" fill="#7d7668" stroke="none"/>
+      <path d="M4,40 L4,52 M38,40 L38,52" stroke="#7d7668" stroke-width="4" fill="none"/>
+      <path d="M6,2 C12,8 30,8 36,2" stroke="url(#or)" stroke-width="5" fill="none"/>
+    </g>
+    <!-- levrette dextre (miroir) -->
+    <g transform="translate(262,250) scale(-1,1)">
+      <path d="M0,40 C-6,18 -2,2 8,-6 C6,-14 10,-22 18,-24 L22,-32 L26,-24 C34,-22 38,-14 36,-6 C46,2 48,20 42,40 Z"/>
+      <path d="M8,-6 C2,-16 -4,-20 -12,-20 C-6,-12 -2,-6 2,0 Z"/>
+      <circle cx="22" cy="-30" r="3" fill="#7d7668" stroke="none"/>
+      <path d="M4,40 L4,52 M38,40 L38,52" stroke="#7d7668" stroke-width="4" fill="none"/>
+      <path d="M6,2 C12,8 30,8 36,2" stroke="url(#or)" stroke-width="5" fill="none"/>
+    </g>
+  </g>
+</svg>
