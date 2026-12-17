@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arbre généalogique — Famille de BRESSY de GUAST</title>
-  <meta name="description" content="Arbre généalogique cliquable de la famille de BRESSY de GUAST : cliquez sur chaque personne pour ouvrir sa fiche.">
+  <meta name="description" content="Arbre généalogique interactif de la famille de BRESSY de GUAST : déplacez-vous (glisser), zoomez (molette/pinch), cliquez sur une personne pour sa fiche.">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="icon" href="assets/img/blason.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/blason-famille.jpg" type="image/jpeg">
 </head>
 <body>
   <div id="navbar"></div>
@@ -14,27 +14,36 @@
   <main class="page">
     <h1>Arbre généalogique</h1>
     <p>
-      La filiation commence à <strong>Pierre BRESSY</strong> (vers 1385, Pernes-les-Fontaines) et descend
-      jusqu'à la génération actuelle. <strong>Cliquez sur une personne</strong> pour ouvrir sa fiche
-      (parents, unions, enfants, biographie). Les personnes au filet d'or sont la lignée directe (« qui suit »).
+      <strong>Déplacez l'arbre</strong> en glissant, <strong>zoomez</strong> avec la molette (ou le pinch),
+      et <strong>cliquez sur une personne</strong> pour ouvrir sa fiche. Les personnes au filet d'or sont la
+      lignée directe (« qui suit »).
     </p>
 
     <div class="arbre-outils">
       <input type="search" id="recherche" placeholder="Rechercher une personne, une date, un nom…" aria-label="Rechercher">
       <label><input type="checkbox" id="ligne-directe"> Lignée directe uniquement</label>
+      <select id="racine" aria-label="Famille racine">
+        <option value="pierre1385">BRESSY — Pierre (v. 1385)</option>
+        <option value="bertrandGuast">GUAST — Bertrand (1297)</option>
+      </select>
+      <span class="vue-toggle">
+        <button id="btn-visuel" class="active" type="button">🌳 Arbre</button>
+        <button id="btn-liste" type="button">☰ Liste</button>
+      </span>
+      <span id="zoom-ctrl" class="zoom-ctrl">
+        <button id="zoom-in" type="button" title="Zoom avant">+</button>
+        <button id="zoom-out" type="button" title="Zoom arrière">−</button>
+        <button id="zoom-reset" type="button" title="Recadrer">⤢</button>
+      </span>
       <span class="compteur" id="compteur"></span>
     </div>
 
-    <div class="arbre" id="arbre"></div>
+    <div id="tree-wrap">
+      <svg id="tree-svg" role="tree" aria-label="Arbre généalogique déplaçable et zoomable"></svg>
+      <p class="tree-aide">💡 Glissez pour déplacer · Molette / pinch pour zoomer · Cliquez sur une carte pour sa fiche</p>
+    </div>
 
-    <h2 style="margin-top:48px;">Famille de GUAST — branche souche et branches alliées</h2>
-    <p>
-      Avant la donation de 1781, la famille de <strong>GUAST</strong> (noblesse immémoriale, Vigone puis Le Thor)
-      se divisa en plusieurs branches : l'Espagne (marquis d'Avalos), l'Anjou et la Touraine (Louis-Béranger,
-      Pierre de GUAST fondateur de Québec), et la branche du Thor — <strong>fondue en 1781 dans les BRESSY</strong>.
-      Cliquez sur chaque personne pour sa fiche.
-    </p>
-    <div class="arbre" id="arbre-guast"></div>
+    <div class="arbre" id="arbre" style="display:none"></div>
   </main>
 
   <div id="pied"></div>
@@ -42,6 +51,7 @@
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/tree-viz.js"></script>
   <script src="assets/js/arbre.js"></script>
 </body>
 </html>

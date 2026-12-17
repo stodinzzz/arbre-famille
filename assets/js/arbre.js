@@ -1,29 +1,24 @@
-/* ===== Arbre généalogique cliquable ===== */
+/* ===== Page arbre : coordinación vue liste + vue arbre visuel ===== */
 
 (function () {
-  const RACINE = "pierre1385";
+  const RACINE_DEFAUT = "pierre1385";
   let filtre = "";
   let ligneUniquement = false;
+  let vue = "visuel"; // "visuel" | "liste"
 
-  function personneVisible(p) {
-    if (ligneUniquement && !p.ligneDirecte && !estDansLigneeDirecte(p)) return false;
-    if (filtre) {
-      const hay = (p.nom + " " + (p.dates || "") + " " + (p.note || "")).toLowerCase();
-      if (!hay.includes(filtre)) return false;
-    }
-    return true;
-  }
-
-  /* vrai si la personne est un ascendant de la lignée directe (ou sur la lignée) */
   const ascendantsLigne = new Set();
   (function () {
     let cur = PERSONNES_INDEX["herve"];
-    while (cur && cur.pere) { ascendantsLigne.add(cur.id); cur = PERSONNES_INDEX[cur.pere]; }
-    if (cur) ascendantsLigne.add(cur.id);
+    while (cur) { ascendantsLigne.add(cur.id); cur = cur.pere ? PERSONNES_INDEX[cur.pere] : null; }
   })();
-  function estDansLigneeDirecte(p) { return ascendantsLigne.has(p.id); }
 
-  function renduPersonne(p) {
+  function personneVisible(p) {
+    if (ligneUniquement && !p.ligneDirecte && !ascendantsLigne.has(p.id)) return false;
+    if (filtre && !(p.nom + " " + (p.dates || "")).toLowerCase().includes(filtre)) return false;
+    return true;
+  }
+
+  function rendrePersonne(p) {
     const surlignee = filtre && (p.nom + " " + (p.dates || "")).toLowerCase().includes(filtre);
     return `<button class="personne${p.ligneDirecte ? " ligne-directe" : ""}${surlignee ? " surligne" : ""}"
         data-id="${p.id}" title="Voir la fiche de ${p.nom}">
@@ -36,45 +31,62 @@
   function renduNoeud(p, profondeur) {
     if (!personneVisible(p)) return "";
     const enfants = (p.enfants || [])
-      .map(id => PERSONNES_INDEX[id])
-      .filter(Boolean)
-      .map(e => renduNoeud(e, profondeur + 1))
-      .join("");
-    const blocEnfants = enfants
-      ? `<details ${profondeur < 2 ? "open" : ""}> <summary></summary><ul>${enfants}</ul></details>`
-      : "";
-    return `<li>${renduPersonne(p)}${blocEnfants}</li>`;
+      .map(id => PERSONNES_INDEX[id]).filter(Boolean)
+      .map(e => renduNoeud(e, profondeur + 1)).join("");
+    const bloc = enfants
+      ? `<details ${profondeur < 2 ? "open" : ""}><summary></summary><ul>${enfants}</ul></details>` : "";
+    return `<li>${rendrePersonne(p)}${bloc}</li>`;
   }
 
-  function rendreDans(racineId, conteneurId) {
-    const racine = PERSONNES_INDEX[racineId];
-    const conteneur = document.getElementById(conteneurId);
-    if (!racine || !conteneur) return 0;
-    conteneur.innerHTML = `<ul>${renduNoeud(racine, 0)}</ul>`;
+  function racineCourante() {
+    const sel = document.getElementById("racine");
+    return sel && sel.value ? sel.value : RACINE_DEFAUT;
+  }
+
+  function rendreListe() {
+    const racine = PERSONNES_INDEX[racineCourante()];
+    const html = racine ? renduNoeud(racine, 0) : "";
+    const conteneur = document.getElementById("arbre");
+    conteneur.innerHTML = `<ul>${html}</ul>`;
     const total = conteneur.querySelectorAll(".personne").length;
-    conteneur.querySelectorAll(".personne").forEach(b => {
-      b.addEventListener("click", () => ouvrirFiche(b.dataset.id));
-    });
+    conteneur.querySelectorAll(".personne").forEach(b =>
+      b.addEventListener("click", () => ouvrirFiche(b.dataset.id)));
     return total;
   }
 
-  function rendre() {
-    const n1 = rendreDans(RACINE, "arbre");
-    const n2 = rendreDans("bertrandGuast", "arbre-guast");
-    const total = n1 + n2;
-    document.getElementById("compteur").textContent = total + " personne" + (total > 1 ? "s" : "") + " affichée" + (total > 1 ? "s" : "");
+  function rafraichir() {
+    filtre = document.getElementById("recherche").value.trim().toLowerCase();
+    ligneUniquement = document.getElementById("ligne-directe").checked;
+    const nListe = rendreListe();
+    if (window.TreeViz) {
+      TreeViz.refresh({ filtre, ligneOnly: ligneUniquement });
+      document.getElementById("compteur").textContent =
+        TreeViz.count() + " personne" + (TreeViz.count() > 1 ? "s" : "") +
+        " dans l'arbre · " + nListe + " affichée" + (nListe > 1 ? "s" : "") + " en liste";
+    }
+  }
+
+  function basculerVue(v) {
+    vue = v;
+    document.getElementById("btn-visuel").classList.toggle("active", v === "visuel");
+    document.getElementById("btn-liste").classList.toggle("active", v === "liste");
+    document.getElementById("arbre").style.display = v === "liste" ? "" : "none";
+    document.getElementById("tree-wrap").style.display = v === "visuel" ? "" : "none";
+    document.getElementById("zoom-ctrl").style.display = v === "visuel" ? "" : "none";
+    if (window.TreeViz) TreeViz.setVisible(v === "visuel");
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const champ = document.getElementById("recherche");
-    champ.addEventListener("input", () => {
-      filtre = champ.value.trim().toLowerCase();
-      rendre();
+    window.TreeViz.init();
+    document.getElementById("recherche").addEventListener("input", rafraichir);
+    document.getElementById("ligne-directe").addEventListener("change", rafraichir);
+    document.getElementById("racine").addEventListener("change", () => {
+      window.TreeViz.setRoot(racineCourante());
+      rafraichir();
     });
-    document.getElementById("ligne-directe").addEventListener("change", e => {
-      ligneUniquement = e.target.checked;
-      rendre();
-    });
-    rendre();
+    document.getElementById("btn-visuel").addEventListener("click", () => basculerVue("visuel"));
+    document.getElementById("btn-liste").addEventListener("click", () => basculerVue("liste"));
+    basculerVue("visuel");
+    rafraichir();
   });
 })();
