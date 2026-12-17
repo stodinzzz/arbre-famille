@@ -1,7 +1,11 @@
-/* ===== Arbre visuel horizontal, repliable, pannable / zoomable ===== */
+/* ===== Arbre généalogique visuel, pannable / zoomable, repliable =====
+   Deux modes :
+   - "asc"  : ascendance (pedigree) — racine EN BAS, parents au-dessus (modèle modelegenealogique.fr)
+   - "desc" : descendance — racine EN HAUT, enfants en dessous                */
 window.TreeViz = (function () {
-  const NODE_W = 215, NODE_H = 56, GAP_X = 60, GAP_Y = 26; // GAP_X large = respiratoire entre générations
-  let rootId = 'pierre1385';
+  const NODE_W = 215, NODE_H = 56, GAP_X = 30, GAP_Y = 60;
+  let mode = 'asc';                 // 'asc' | 'desc'
+  let rootId = 'herve';             // personne racine (asc) ou racine famille (desc)
   let svg, gView, gEdges, gNodes;
   let pan = { x: 40, y: 40 }, zoom = 1;
   let filtre = '', ligneOnly = false;
@@ -9,7 +13,6 @@ window.TreeViz = (function () {
   let firstRender = true;
   const collapsed = new Set();
 
-  /* lignée directe = ascendants de Hervé + Hervé */
   const ligneSet = new Set();
   (function () {
     let cur = PERSONNES_INDEX['herve'];
@@ -17,31 +20,44 @@ window.TreeViz = (function () {
   })();
 
   function childrenOf(p) { return (p.enfants || []).map(id => PERSONNES_INDEX[id]).filter(Boolean); }
-  function hasChildren(p) { return childrenOf(p).length > 0; }
-  function visibleChildren(p) { return collapsed.has(p.id) ? [] : childrenOf(p); }
+  function parentsOf(p) {
+    return [p.pere, p.mere].filter(Boolean).map(id => PERSONNES_INDEX[id]).filter(Boolean);
+  }
+  function linksOf(p) { return mode === 'asc' ? parentsOf(p) : childrenOf(p); }
+  function hasLinks(p) { return linksOf(p).length > 0; }
+  function visibleLinks(p) { return collapsed.has(p.id) ? [] : linksOf(p); }
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function trunc(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
 
-  /* disposition verticale : profondeur -> ligne Y (haut vers bas), rang -> colonne X */
+  /* layout commun : tidy tree sur les liens du mode courant.
+     asc : profondeur = niveau d'ascendance (0 = racine), rendu avec la racine EN BAS.
+     desc : profondeur = génération, racine EN HAUT. */
   function layout() {
-    let nextRow = 0;
+    let nextSlot = 0;
     const all = [];
+    let maxDepth = 0;
     (function place(node, depth) {
-      const ch = visibleChildren(node);
+      const ch = visibleLinks(node);
       node._depth = depth;
-      if (!ch.length) node._row = nextRow++;
+      maxDepth = Math.max(maxDepth, depth);
+      if (!ch.length) node._slot = nextSlot++;
       else {
         ch.forEach(c => place(c, depth + 1));
-        node._row = (ch[0]._row + ch[ch.length - 1]._row) / 2;
+        node._slot = (ch[0]._slot + ch[ch.length - 1]._slot) / 2;
       }
       all.push(node);
     })(PERSONNES_INDEX[rootId], 0);
+    all.forEach(n => { n._maxDepth = maxDepth; });
     return all;
   }
 
-  function px(n) { return n._row * (NODE_W + GAP_X); }
-  function py(n) { return n._depth * (NODE_H + GAP_Y); }
+  function px(n) { return n._slot * (NODE_W + GAP_X); }
+  function py(n) {
+    return mode === 'asc'
+      ? (n._maxDepth - n._depth) * (NODE_H + GAP_Y)   // asc : racine en bas
+      : n._depth * (NODE_H + GAP_Y);                   // desc : racine en haut
+  }
 
   function applyTransform() {
     gView.setAttribute('transform', `translate(${pan.x},${pan.y}) scale(${zoom})`);
@@ -50,52 +66,57 @@ window.TreeViz = (function () {
   function render() {
     const nodes = layout();
     const root = PERSONNES_INDEX[rootId];
-    const maxX = Math.max(...nodes.map(n => n._depth));
-    const maxR = Math.max(...nodes.map(n => n._row));
+    const maxX = Math.max(...nodes.map(n => n._slot));
+    const maxY = Math.max(...nodes.map(n => py(n)));
     const treeW = maxX * (NODE_W + GAP_X) + NODE_W + 120;
-    const treeH = maxR * (NODE_H + GAP_Y) + NODE_H + 120;
+    const treeH = maxY + NODE_H + 120;
 
-    /* arêtes : bas du parent -> haut de l'enfant, coude au milieu */
+    /* arêtes : connecteur coude entre le nœud et chacun de ses liens */
     let edges = '';
     nodes.forEach(n => {
-      visibleChildren(n).forEach(c => {
-        const x1 = px(n) + NODE_W / 2, y1 = py(n) + NODE_H;
-        const x2 = px(c) + NODE_W / 2, y2 = py(c);
-        const my = (y1 + y2) / 2;
-        edges += `<path class="tedge" d="M ${x1} ${y1} V ${my} H ${x2} V ${y2}"/>`;
+      visibleLinks(n).forEach(c => {
+        const x1 = px(n) + NODE_W / 2, y1 = mode === 'asc' ? py(n) : py(n) + NODE_H;
+        const x2 = px(c) + NODE_W / 2, y2 = mode === 'asc' ? py(c) + NODE_H : py(c);
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        edges += `<path class="tedge" d="M ${x1} ${y1} ${mode === 'asc' ? 'V' : 'H'} ${mode === 'asc' ? my : mx} ${mode === 'asc' ? 'H' : 'V'} ${mode === 'asc' ? x2 : mx} ${mode === 'asc' ? y2 : my} ${mode === 'asc' ? '' : `V ${y2}`}"/>`;
       });
     });
     gEdges.innerHTML = edges;
 
-    /* nœuds */
     gNodes.innerHTML = nodes.map(n => {
       const x = px(n), y = py(n);
       const direct = n.ligneDirecte || ligneSet.has(n.id);
       const hay = (n.nom + ' ' + (n.dates || '')).toLowerCase();
       const match = filtre && hay.includes(filtre);
       const dim = (ligneOnly && !direct) || (filtre && !match);
-      const kids = hasChildren(n);
+      const kids = hasLinks(n);
       const isCol = collapsed.has(n.id);
       const badge = kids
-        ? `<g class="tbadge" data-id="${n.id}" transform="translate(${NODE_W - 4},${NODE_H - 4})">
+        ? `<g class="tbadge" data-id="${n.id}" transform="translate(${NODE_W - 4},${mode === 'asc' ? 4 : NODE_H - 4})">
              <circle r="11"/><text y="4">${isCol ? '+' : '−'}</text>
-             <title>${isCol ? 'Déplier' : 'Replier'} les enfants de ${esc(n.nom)}</title>
+             <title>${isCol ? 'Déplier' : 'Replier'}</title>
            </g>` : '';
       return `<g class="tnode${direct ? ' direct' : ''}${match ? ' match' : ''}${dim ? ' dim' : ''}" data-id="${n.id}" transform="translate(${x},${y})">
         <rect width="${NODE_W}" height="${NODE_H}" rx="9"/>
         <text class="tname" x="12" y="23">${esc(trunc(n.nom, 25))}</text>
         <text class="tdates" x="12" y="43">${esc(trunc((n.dates || '') + (n.sosa ? ' · Sosa ' + n.sosa : ''), 32))}</text>
         ${badge}
-        <title>${esc(n.nom)} — ${esc(n.dates || '')}${kids ? ' — cliquez sur +/− pour ' + (isCol ? 'déplier' : 'replier') : ''}</title>
+        <title>${esc(n.nom)} — ${esc(n.dates || '')}</title>
       </g>`;
     }).join('');
 
-    /* vue initiale : racine en haut, centrée horizontalement, zoom lisible */
     const rect = svg.getBoundingClientRect();
     if (rect.width > 50 && firstRender) {
-      zoom = 0.8;
-      pan.x = rect.width / 2 - (px(root) + NODE_W / 2) * zoom;
-      pan.y = 30;
+      if (mode === 'asc') {
+        zoom = 0.8;
+        const visibleH = Math.min(rect.height, (window.innerHeight || 900) - rect.top);
+        pan.x = rect.width / 2 - (px(root) + NODE_W / 2) * zoom;  // racine centrée horizontalement
+        pan.y = visibleH - 50 - py(root) * zoom;                     // racine EN BAS de la zone visible
+      } else {
+        zoom = 0.8;
+        pan.x = 30;
+        pan.y = 30;
+      }
       firstRender = false;
       applyTransform();
     } else if (rect.width > 50) {
@@ -143,7 +164,6 @@ window.TreeViz = (function () {
     zoom = nz;
     applyTransform();
   }
-  /* pinch tactile */
   const touches = new Map();
   function onTouchStart(evt) {
     for (const t of evt.changedTouches) touches.set(t.identifier, { x: t.clientX, y: t.clientY });
@@ -180,10 +200,10 @@ window.TreeViz = (function () {
   }
   function reset() {
     const nodes = layout();
-    const maxX = Math.max(...nodes.map(n => n._depth));
-    const maxR = Math.max(...nodes.map(n => n._row));
+    const maxX = Math.max(...nodes.map(n => n._slot));
+    const maxY = Math.max(...nodes.map(n => py(n)));
     const treeW = maxX * (NODE_W + GAP_X) + NODE_W + 120;
-    const treeH = maxR * (NODE_H + GAP_Y) + NODE_H + 120;
+    const treeH = maxY + NODE_H + 120;
     const rect = svg.getBoundingClientRect();
     zoom = Math.min(1, (rect.width - 40) / treeW, (rect.height - 40) / treeH);
     if (!isFinite(zoom) || zoom <= 0.02) zoom = 0.02;
@@ -193,17 +213,15 @@ window.TreeViz = (function () {
   }
   function expandAll() { collapsed.clear(); render(); }
   function collapseBranches() {
-    /* replie tout sauf la lignée directe */
     collapsed.clear();
-    PERSONNES.forEach(p => { if (hasChildren(p) && !ligneSet.has(p.id)) collapsed.add(p.id); });
+    PERSONNES.forEach(p => { if (hasLinks(p) && !ligneSet.has(p.id)) collapsed.add(p.id); });
     render();
   }
 
   function init() {
     svg = document.getElementById('tree-svg');
     if (!svg) return;
-    /* repli par défaut : tout sauf la lignée directe */
-    PERSONNES.forEach(p => { if (hasChildren(p) && !ligneSet.has(p.id)) collapsed.add(p.id); });
+    PERSONNES.forEach(p => { if (hasLinks(p) && !ligneSet.has(p.id)) collapsed.add(p.id); });
     svg.innerHTML = `<g id="tree-view"><g id="tree-edges"></g><g id="tree-nodes"></g></g>`;
     gView = svg.querySelector('#tree-view');
     gEdges = svg.querySelector('#tree-edges');
@@ -218,16 +236,15 @@ window.TreeViz = (function () {
     document.getElementById('zoom-in').addEventListener('click', () => zoomBy(1.25));
     document.getElementById('zoom-out').addEventListener('click', () => zoomBy(1 / 1.25));
     document.getElementById('zoom-reset').addEventListener('click', reset);
-    const bExp = document.getElementById('zoom-expand');
-    if (bExp) bExp.addEventListener('click', expandAll);
-    const bCol = document.getElementById('zoom-collapse');
-    if (bCol) bCol.addEventListener('click', collapseBranches);
+    const bExp = document.getElementById('zoom-expand'); if (bExp) bExp.addEventListener('click', expandAll);
+    const bCol = document.getElementById('zoom-collapse'); if (bCol) bCol.addEventListener('click', collapseBranches);
     window.addEventListener('resize', () => { if (visible) render(); });
     render();
   }
 
   return {
     init,
+    setMode(m, id) { mode = m; if (id) rootId = id; firstRender = true; collapsed.clear(); PERSONNES.forEach(p => { if (hasLinks(p) && !ligneSet.has(p.id)) collapsed.add(p.id); }); render(); },
     setRoot(id) { rootId = id; firstRender = true; render(); },
     refresh(opts) { filtre = opts.filtre || ''; ligneOnly = opts.ligneOnly; render(); },
     setVisible(v) { visible = v; if (v) render(); },

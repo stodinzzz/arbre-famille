@@ -1,19 +1,20 @@
-/* ===== Page arbre : coordinación vue liste + vue arbre visuel ===== */
+/* ===== Page arbre : coordination vue liste + arbre visuel (ascendance / descendance) ===== */
 
 (function () {
-  const RACINE_DEFAUT = "pierre1385";
   let filtre = "";
   let ligneUniquement = false;
   let vue = "visuel"; // "visuel" | "liste"
+  let mode = "asc";
+  let racineId = "herve";
 
-  const ascendantsLigne = new Set();
+  const ligneSet = new Set();
   (function () {
     let cur = PERSONNES_INDEX["herve"];
-    while (cur) { ascendantsLigne.add(cur.id); cur = cur.pere ? PERSONNES_INDEX[cur.pere] : null; }
+    while (cur) { ligneSet.add(cur.id); cur = cur.pere ? PERSONNES_INDEX[cur.pere] : null; }
   })();
 
   function personneVisible(p) {
-    if (ligneUniquement && !p.ligneDirecte && !ascendantsLigne.has(p.id)) return false;
+    if (ligneUniquement && !p.ligneDirecte && !ligneSet.has(p.id)) return false;
     if (filtre && !(p.nom + " " + (p.dates || "")).toLowerCase().includes(filtre)) return false;
     return true;
   }
@@ -38,13 +39,13 @@
     return `<li>${rendrePersonne(p)}${bloc}</li>`;
   }
 
-  function racineCourante() {
-    const sel = document.getElementById("racine");
-    return sel && sel.value ? sel.value : RACINE_DEFAUT;
+  /* la liste reste la descendance depuis la racine "desc" */
+  function racineDesc() {
+    return (mode === "desc" && document.getElementById("racine").value) || "pierre1385";
   }
 
   function rendreListe() {
-    const racine = PERSONNES_INDEX[racineCourante()];
+    const racine = PERSONNES_INDEX[racineDesc()];
     const html = racine ? renduNoeud(racine, 0) : "";
     const conteneur = document.getElementById("arbre");
     conteneur.innerHTML = `<ul>${html}</ul>`;
@@ -52,6 +53,23 @@
     conteneur.querySelectorAll(".personne").forEach(b =>
       b.addEventListener("click", () => ouvrirFiche(b.dataset.id)));
     return total;
+  }
+
+  function remplirRacines() {
+    const sel = document.getElementById("racine");
+    if (mode === "asc") {
+      // personnes de la lignée directe, de la plus récente à la plus ancienne
+      const gens = PERSONNES.filter(p => ligneSet.has(p.id))
+        .sort((a, b) => (a.generation || 0) - (b.generation || 0));
+      sel.innerHTML = gens.map(p =>
+        `<option value="${p.id}">${p.nom.replace(/ de BRESSY de GUAST/i, '')} ${p.dates || ''}</option>`).join("");
+      racineId = sel.value || "herve";
+    } else {
+      sel.innerHTML = `
+        <option value="pierre1385">BRESSY — Pierre (v. 1385)</option>
+        <option value="bertrandGuast">GUAST — Bertrand (1297)</option>`;
+      racineId = sel.value;
+    }
   }
 
   function rafraichir() {
@@ -83,7 +101,6 @@
       if (window.TreeViz) window.TreeViz.init();
       else throw new Error("tree-viz.js non chargé");
     } catch (e) {
-      /* si la vue arbre échoue, on retombe sur la liste + bannière */
       const b = document.createElement("div");
       b.className = "avertissement";
       b.textContent = "La vue arbre n'a pas pu se charger (" + e.message + ") — vue liste affichée. Rechargez la page (Cmd+Maj+R).";
@@ -92,13 +109,22 @@
     }
     document.getElementById("recherche").addEventListener("input", rafraichir);
     document.getElementById("ligne-directe").addEventListener("change", rafraichir);
-    document.getElementById("racine").addEventListener("change", () => {
-      if (window.TreeViz) window.TreeViz.setRoot(racineCourante());
+    document.getElementById("mode").addEventListener("change", e => {
+      mode = e.target.value;
+      remplirRacines();
+      window.TreeViz && TreeViz.setMode(mode, racineId);
+      rafraichir();
+    });
+    document.getElementById("racine").addEventListener("change", e => {
+      racineId = e.target.value;
+      window.TreeViz && TreeViz.setMode(mode, racineId);
       rafraichir();
     });
     document.getElementById("btn-visuel").addEventListener("click", () => basculerVue("visuel"));
     document.getElementById("btn-liste").addEventListener("click", () => basculerVue("liste"));
-    basculerVue(vue);
+    remplirRacines();
+    window.TreeViz && TreeViz.setMode("asc", "herve");
+    basculerVue("visuel");
     rafraichir();
   });
 })();

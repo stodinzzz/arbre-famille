@@ -52,7 +52,7 @@ const PERSONNES = [
 
   /* ---------- Génération 18 ---------- */
   {
-    id: "jacques1", nom: "Jacques I BRESSY (BRICII)", dates: "/1405 – 1455",
+    id: "jacques1", mere: "jehannetteGantelmi", nom: "Jacques I BRESSY (BRICII)", dates: "/1405 – 1455",
     naissance: "avant 1405", deces: "1455", lieu: "Pernes-les-Fontaines",
     sosa: "131 072", generation: 18, ligneDirecte: true, pere: "pierre1385",
     conjoints: [
@@ -69,7 +69,7 @@ const PERSONNES = [
 
   /* ---------- Génération 17 ---------- */
   {
-    id: "antoine1", nom: "Antoine I BRESSY (BRICY)", dates: "v. 1445 – 1480/",
+    id: "antoine1", mere: "laure", nom: "Antoine I BRESSY (BRICY)", dates: "v. 1445 – 1480/",
     sosa: "65 536", generation: 17, ligneDirecte: true, pere: "jacques1", pereNote: "désigné héritier au testament de 1455",
     conjoints: [{ id: "laure", nom: "Laure ?", dates: "v. 1450 – 1480/" }],
     enfants: ["antoine2", "jeanArmandi", "dauphine"],
@@ -81,7 +81,7 @@ const PERSONNES = [
 
   /* ---------- Génération 16 ---------- */
   {
-    id: "antoine2", nom: "Antoine II BRICI", dates: "v. 1480 – 1525/",
+    id: "antoine2", mere: "huguette", nom: "Antoine II BRICI", dates: "v. 1480 – 1525/",
     sosa: "32 768", generation: 16, ligneDirecte: true, pere: "antoine1",
     conjoints: [
       { nom: "Jeanne NN", dates: "", mariage: "1ᵉʳ mariage" },
@@ -100,7 +100,7 @@ const PERSONNES = [
 
   /* ---------- Génération 15 ---------- */
   {
-    id: "jacques2", nom: "Jacques II BRESSY (BRISSI)", dates: "1525 – 1554/",
+    id: "jacques2", mere: "catherineBaculard", nom: "Jacques II BRESSY (BRISSI)", dates: "1525 – 1554/",
     sosa: "16 384", generation: 15, ligneDirecte: true, pere: "antoine2",
     conjoints: [{ id: "catherineBaculard", nom: "Catherine de BACULARD", dates: "1509/1531 – 1554/", mariage: "x 1548" }],
     enfants: ["georges1548", "marguerite1549", "antoine3", "sauveur1554"],
@@ -113,7 +113,7 @@ const PERSONNES = [
 
   /* ---------- Génération 14 ---------- */
   {
-    id: "antoine3", nom: "Antoine III BRESSY", dates: "1553 – 1587/",
+    id: "antoine3", mere: "jehannetteBaculard", nom: "Antoine III BRESSY", dates: "1553 – 1587/",
     naissance: "1553, Pernes-les-Fontaines", deces: "1587/, Pernes-les-Fontaines",
     sosa: "8 192", generation: 14, ligneDirecte: true, pere: "jacques2",
     conjoints: [
@@ -132,7 +132,7 @@ const PERSONNES = [
 
   /* ---------- Génération 13 ---------- */
   {
-    id: "sauveurLaurent", nom: "Sauveur-Laurent BRESSY", dates: "1586 – 1640",
+    id: "sauveurLaurent", mere: "florence", nom: "Sauveur-Laurent BRESSY", dates: "1586 – 1640",
     naissance: "1586, Pernes", lieu: "Le Thor", deces: "1640, dans l'exercice de ses fonctions",
     sosa: "4 096", generation: 13, ligneDirecte: true, pere: "antoine3",
     conjoints: [{ id: "florence", nom: "Florence COURBETY (COURBET / COURBEL)", dates: "1574/1587 – 1634/", mariage: "x 22 novembre 1603 au Thor" }],
@@ -144,7 +144,7 @@ const PERSONNES = [
 
   /* ---------- Génération 12 ---------- */
   {
-    id: "etienneFrancois", nom: "Etienne François BRESSY", dates: "1616 – 1692",
+    id: "etienneFrancois", mere: "jeanneGiry", nom: "Etienne François BRESSY", dates: "1616 – 1692",
     naissance: "1616, Pernes-les-Fontaines", lieu: "Le Thor", deces: "1692",
     sosa: "2 048", generation: 12, ligneDirecte: true, pere: "sauveurLaurent",
     conjoints: [{ id: "jeanneGiry", nom: "Jeanne GIRY", dates: "1609/1617 – 1694", mariage: "x 9 avril 1633 au Thor" }],
@@ -163,7 +163,7 @@ const PERSONNES = [
 
   /* ---------- Génération 11 ---------- */
   {
-    id: "jean1642", nom: "Jean BRESSY", dates: "1642 – 1726",
+    id: "jean1642", mere: "isabelleMazot", nom: "Jean BRESSY", dates: "1642 – 1726",
     lieu: "Le Thor", sosa: "1 024", generation: 11, ligneDirecte: true, pere: "etienneFrancois",
     conjoints: [{ id: "isabelleMazot", nom: "Isabelle MAZOT", dates: "1647/1652 – 1728", mariage: "x 19 avril 1668 au Thor" }],
     enfants: ["elisabethJeanne1670", "anne1672", "thomas1673", "marguerite1673", "catherine1674", "rosine1676", "josephEtienne1678", "marieIsabeau1680", "madeleine1682", "augustin1684", "josephAlexis", "therese1689", "jeanFrancois1692"],
@@ -185,7 +185,7 @@ const PERSONNES = [
 
   /* ---------- Génération 10 ---------- */
   {
-    id: "josephAlexis", nom: "Joseph-Alexis de BRESSY", dates: "1685 – 1738",
+    id: "josephAlexis", mere: "marieAnneThibaud", nom: "Joseph-Alexis de BRESSY", dates: "1685 – 1738",
     sosa: "512", generation: 10, ligneDirecte: true, pere: "jean1642",
     conjoints: [{ id: "marieAnneThibaud", nom: "Marie-Anne de THIBAUD", dates: "1684/1693 – 1742/", mariage: "x 1709" }],
     enfants: ["marieAnne1713", "elisabethTherese1715", "anneTherese1719", "anneTherese1719b", "josephMarieFrancois", "jeanFrancois1723", "francoisAlexis1726", "anne1729", "manon1729"]
@@ -202,7 +202,7 @@ const PERSONNES = [
 
   /* ---------- Génération 9 ---------- */
   {
-    id: "josephMarieFrancois", nom: "Joseph Marie François de BRESSY", dates: "1721 – 1790",
+    id: "josephMarieFrancois", mere: "marieMadeleineRougnon", nom: "Joseph Marie François de BRESSY", dates: "1721 – 1790",
     naissance: "1721", lieu: "Le Thor", deces: "11 juillet 1790, massacré sur les marches de la mairie du Thor",
     sosa: "256", generation: 9, ligneDirecte: true, pere: "josephAlexis",
     conjoints: [{ id: "marieMadeleineRougnon", nom: "Marie-Madeleine de ROUGNON", dates: "1700/1725 – 1747", mariage: "x 1742" }],
@@ -215,7 +215,7 @@ const PERSONNES = [
 
   /* ---------- Génération 8 ---------- */
   {
-    id: "espritLouis", nom: "Esprit-Louis de BRESSY", dates: "1742 – 1814",
+    id: "espritLouis", mere: "suzanneJouve", nom: "Esprit-Louis de BRESSY", dates: "1742 – 1814",
     sosa: "128", generation: 8, ligneDirecte: true, pere: "josephMarieFrancois",
     conjoints: [
       { id: "suzanneJouve", nom: "Suzanne JOUVE", dates: "1774 – 1829", mariage: "x An IV" },
@@ -229,7 +229,7 @@ const PERSONNES = [
 
   /* ---------- Génération 7 ---------- */
   {
-    id: "eustache", nom: "Eustache de BRESSY de GUAST", dates: "1796 – 1871",
+    id: "eustache", mere: "elizabethBruny", nom: "Eustache de BRESSY de GUAST", dates: "1796 – 1871",
     sosa: "64", generation: 7, ligneDirecte: true, pere: "espritLouis",
     conjoints: [{ id: "elizabethBruny", nom: "Elizabeth de BRUNY", dates: "An XII – 1856", mariage: "x 1826" }],
     enfants: ["edouard", "justine1827", "alexisMaurice1832", "martial1835", "marieTherese1838", "marieIsabelle1841", "victorine1842"]
@@ -244,7 +244,7 @@ const PERSONNES = [
 
   /* ---------- Génération 6 ---------- */
   {
-    id: "edouard", nom: "Edouard de BRESSY de GUAST", dates: "1826 – 1902",
+    id: "edouard", mere: "cleonice", nom: "Edouard de BRESSY de GUAST", dates: "1826 – 1902",
     naissance: "17 avril 1823 (sic, acte corrigé : 1826), L'Isle-sur-la-Sorgue", lieu: "Nîmes", deces: "1ᵉʳ décembre 1902 à Nîmes",
     sosa: "32", generation: 6, ligneDirecte: true, pere: "eustache",
     conjoints: [{ id: "cleonice", nom: "Cléonice BLANC", dates: "1836 – 1906", mariage: "x 1860 (au Vigan ou à Nîmes)" }],
@@ -262,7 +262,7 @@ const PERSONNES = [
 
   /* ---------- Génération 5 ---------- */
   {
-    id: "michel", nom: "Michel de BRESSY de GUAST", dates: "1864 – 1943",
+    id: "michel", mere: "marthe", nom: "Michel de BRESSY de GUAST", dates: "1864 – 1943",
     naissance: "9 mars 1864 au Vigan (30)", lieu: "Antibes", deces: "5 novembre 1943 à Antibes, à 79 ans",
     sosa: "16", generation: 5, ligneDirecte: true, pere: "edouard",
     conjoints: [{ id: "marthe", nom: "Marthe LOCARD", dates: "1871 – 1950", mariage: "x 19 janvier 1897 à Marseille" }],
@@ -274,7 +274,7 @@ const PERSONNES = [
 
   /* ---------- Génération 4 ---------- */
   {
-    id: "jean1900", nom: "Jean de BRESSY de GUAST", dates: "1900 – 1987",
+    id: "jean1900", mere: "denise", nom: "Jean de BRESSY de GUAST", dates: "1900 – 1987",
     naissance: "30 décembre 1900 à Marseille (déclaré à l'état-civil le 1ᵉʳ janvier 1901)", deces: "17 mai 1987 à Marseille, à 86 ans",
     lieu: "Cassis (propriété du Bestouan)",
     sosa: "8", generation: 4, ligneDirecte: true, pere: "michel",
@@ -289,7 +289,7 @@ const PERSONNES = [
 
   /* ---------- Génération 3 ---------- */
   {
-    id: "alain", nom: "Alain Louis Bernard de BRESSY de GUAST", dates: "1937 – 2005",
+    id: "alain", mere: "marieClaireNanta", nom: "Alain Louis Bernard de BRESSY de GUAST", dates: "1937 – 2005",
     sosa: "4", generation: 3, ligneDirecte: true, pere: "jean1900",
     conjoints: [{ id: "marieClaireNanta", nom: "Marie-Claire NANTA", dates: "1938 –", mariage: "x 1963" }],
     enfants: ["gael", "xavier", "yves", "herve", "alix", "juliette", "caroline"]
