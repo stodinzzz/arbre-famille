@@ -63,6 +63,8 @@
       document.getElementById("compteur").textContent =
         TreeViz.count() + " personne" + (TreeViz.count() > 1 ? "s" : "") +
         " dans l'arbre · " + nListe + " affichée" + (nListe > 1 ? "s" : "") + " en liste";
+    } else {
+      document.getElementById("compteur").textContent = nListe + " personne" + (nListe > 1 ? "s" : "") + " affichée" + (nListe > 1 ? "s" : "");
     }
   }
 
@@ -77,16 +79,26 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    window.TreeViz.init();
+    try {
+      if (window.TreeViz) window.TreeViz.init();
+      else throw new Error("tree-viz.js non chargé");
+    } catch (e) {
+      /* si la vue arbre échoue, on retombe sur la liste + bannière */
+      const b = document.createElement("div");
+      b.className = "avertissement";
+      b.textContent = "La vue arbre n'a pas pu se charger (" + e.message + ") — vue liste affichée. Rechargez la page (Cmd+Maj+R).";
+      document.querySelector(".page").prepend(b);
+      vue = "liste";
+    }
     document.getElementById("recherche").addEventListener("input", rafraichir);
     document.getElementById("ligne-directe").addEventListener("change", rafraichir);
     document.getElementById("racine").addEventListener("change", () => {
-      window.TreeViz.setRoot(racineCourante());
+      if (window.TreeViz) window.TreeViz.setRoot(racineCourante());
       rafraichir();
     });
     document.getElementById("btn-visuel").addEventListener("click", () => basculerVue("visuel"));
     document.getElementById("btn-liste").addEventListener("click", () => basculerVue("liste"));
-    basculerVue("visuel");
+    basculerVue(vue);
     rafraichir();
   });
 })();

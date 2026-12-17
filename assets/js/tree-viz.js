@@ -93,8 +93,8 @@ window.TreeViz = (function () {
     return { x: evt.clientX - r.left, y: evt.clientY - r.top };
   }
   function onPointerDown(evt) {
-    drag = { x: evt.clientX, y: evt.clientY, panX: pan.x, panY: pan.y, moved: 0, target: evt.target.closest('.tnode') };
-    svg.setPointerCapture(evt.pointerId);
+    drag = { x: evt.clientX, y: evt.clientY, panX: pan.x, panY: pan.y, moved: 0 };
+    try { svg.setPointerCapture(evt.pointerId); } catch (e) { /* capture indisponible (synthétique) */ }
   }
   function onPointerMove(evt) {
     if (!drag) return;
@@ -104,9 +104,14 @@ window.TreeViz = (function () {
     applyTransform();
   }
   function onPointerUp(evt) {
-    if (drag && drag.moved < 6 && drag.target) {
-      const id = drag.target.getAttribute('data-id');
-      if (id) ouvrirFiche(id);
+    if (drag && drag.moved < 6) {
+      /* cible au relâchement (fiable même avec pointer capture sur le svg) */
+      const el = document.elementFromPoint(evt.clientX, evt.clientY);
+      const node = el && el.closest ? el.closest('.tnode') : null;
+      if (node) {
+        const id = node.getAttribute('data-id');
+        if (id) ouvrirFiche(id);
+      }
     }
     drag = null;
   }
